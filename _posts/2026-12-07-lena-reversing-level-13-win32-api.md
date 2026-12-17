@@ -2,6 +2,7 @@
 layout: post
 title: "LENA Reversing Level 13 — Win32 API, 입력 버퍼 및 조건 분기 실습 가이드 (2026-12-07)"
 date: 2026-12-07
+permalink: /posts/lena-reversing-level-13-win32-api/
 categories: [cyber-security, OS]
 ---
 
