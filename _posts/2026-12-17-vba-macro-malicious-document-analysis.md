@@ -2,6 +2,7 @@
 layout: post
 title: "VBA 매크로 기반 악성 문서 분석 실습"
 date: 2026-12-17
+permalink: /posts/vba-macro-malicious-document-analysis/
 pin: true
 categories: ["cyber-security", "OS", "Network"]
 notion_source: "https://app.notion.com/p/VBA-439aa16a5aa481c78fb9f33028faff08"
