@@ -206,7 +206,7 @@ Vba-3.docm 악성 문서 파일 실행
 
 powershell을 이용하여 악성코드를 다운로드 하고 실행확인
 
-<image />
+> 이미지 자료: [Notion 원본 페이지에서 확인](https://app.notion.com/p/VBA-439aa16a5aa481c78fb9f33028faff08)
 
 <b>화면 설명 — 다운로드 이후 파일 및 실행 흔적 확인</b>
 
