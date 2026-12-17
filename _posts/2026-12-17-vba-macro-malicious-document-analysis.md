@@ -275,7 +275,7 @@ macro_pack -f VBA-4.vba -o -G Vba-4.docm
 
 powershell을 이용하여 악성코드를 다운로드 하고 실행확인
 
-<image />
+[이미지 블록은 원본 Notion 페이지에서 확인](https://app.notion.com/p/VBA-439aa16a5aa481c78fb9f33028faff08)
 
 **화면 설명 — 다운로드 이후 파일 및 실행 흔적 확인**
 
@@ -621,7 +621,7 @@ macro\_pack은 Office 문서 내 매크로를 다루는 도구다. 본 실습에
 
 이번 실습에서는 VBA 매크로가 문서 실행 과정에 개입하고, 메모리 적재에 사용되는 API와 후속 파일 접근 흐름을 확인했다. 그림판 실행은 매크로 동작을 확인하는 단서였지만, 그것만으로 외부 연결이나 후속 파일 실행까지 성공했다고 볼 수는 없다. 실제 분석에서는 Office 프로세스의 자식 프로세스와 파일·네트워크 로그를 함께 대조해야 한다.
 
-## 12. 참고 자료
+## 10. 참고 자료
 
 - Microsoft Office VBA 문서: [https://learn.microsoft.com/office/vba/api/overview/](https://learn.microsoft.com/office/vba/api/overview/)
 - Microsoft Office 매크로 보안: [https://learn.microsoft.com/deployoffice/security/internet-macros-blocked](https://learn.microsoft.com/deployoffice/security/internet-macros-blocked)
