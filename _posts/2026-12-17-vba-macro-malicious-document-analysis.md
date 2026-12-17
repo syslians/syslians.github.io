@@ -31,6 +31,8 @@ Windows 분석 VM과 Kali 실습 VM을 격리된 Host-only/Internal 네트워크
 - 가상화 환경: \[VMware\]
 - 네트워크 모드: \[Internal\]
 
+<div markdown="1" style="display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-start;">
+<div markdown="1" style="flex:1 1 320px; min-width:0;">
 ![원본 실습 스크린샷 01](/assets/images/vba-macro-analysis/01.png)
 
 <b>화면 설명 — Windows 7 분석 VM</b>
@@ -38,7 +40,8 @@ Windows 분석 VM과 Kali 실습 VM을 격리된 Host-only/Internal 네트워크
 Windows 7 가상 머신의 화면을 실습 대상 환경으로 기록한다. 뒤의 매크로 문서 실행 및 프로세스 관찰 결과는 이 VM에서 수집한 자료인지 구분해 기록한다. 화면에 보이는 IP 주소와 실제 연결 정보가 일치하는지도 함께 확인한다.
 
 <b>\[Windows 7\]                                                                                                                                </b>
-
+</div>
+<div markdown="1" style="flex:1 1 320px; min-width:0;">
 ![원본 실습 스크린샷 02](/assets/images/vba-macro-analysis/02.png)
 
 <b>화면 설명 — Windows XP 실습 VM</b>
@@ -46,6 +49,8 @@ Windows 7 가상 머신의 화면을 실습 대상 환경으로 기록한다. �
 Windows XP 환경을 별도 대상 VM으로 준비한 화면이다. Windows 7과 XP는 운영체제 및 Office 호환성이 다르므로, 동일한 문서라도 실행 결과가 달라질 수 있다. 분석 결과에는 실제 실행한 VM을 명시한다.
 
 <b>\[Windows xp\]</b>
+</div>
+</div>
 
 ![원본 실습 스크린샷 03](/assets/images/vba-macro-analysis/03.png)
 
