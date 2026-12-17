@@ -2,6 +2,7 @@
 layout: post
 title: "Metasploit 기반 Windows 7 PowerShell 역방향 셸과 지속성 분석"
 date: 2026-12-17
+permalink: /posts/powershell-reverse-shell-persistence-analysis/
 pin: true
 categories: ["cyber-security", "OS", "Network"]
 notion_source: "https://app.notion.com/p/powershell-438aa16a5aa4801b8c18cb408041e023"
