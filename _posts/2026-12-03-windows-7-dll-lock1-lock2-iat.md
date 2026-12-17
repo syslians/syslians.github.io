@@ -2,6 +2,7 @@
 layout: post
 title: "Windows 7 · DLL 동적 링킹 실습 — Lock1과 Lock2의 암시적·명시적 링킹 및 IAT 분석 (2026-12-03)"
 date: 2026-12-03
+pin: true
 permalink: /posts/windows-7-dll-lock1-lock2-iat/
 categories: [cyber-security, OS]
 ---
