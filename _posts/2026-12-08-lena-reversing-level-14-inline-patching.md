@@ -2,6 +2,7 @@
 layout: post
 title: "LENA Reversing Level 14 — 다중 상태 분석과 Inline Patching 실습 (2026-12-08)"
 date: 2026-12-08
+pin: true
 permalink: /posts/lena-reversing-level-14-inline-patching/
 categories: [cyber-security, OS]
 ---
