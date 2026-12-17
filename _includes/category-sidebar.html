@@ -3,6 +3,12 @@
   <section class="category-sidebar mb-4" aria-label="Post categories">
     <h2 class="panel-heading">Categories</h2>
     <ul class="category-sidebar-list list-unstyled mb-0">
+      <li class="category-sidebar-item">
+        <a href="{{ '/categories/' | relative_url }}">
+          <span class="category-sidebar-name">All categories</span>
+          <span class="category-sidebar-count">{{ site.posts | size }}</span>
+        </a>
+      </li>
       {% for category_entry in category_entries %}
         {% assign category_name = category_entry[0] %}
         {% assign category_posts = category_entry[1] %}
