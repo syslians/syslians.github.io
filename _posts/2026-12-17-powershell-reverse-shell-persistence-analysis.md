@@ -44,9 +44,9 @@ notion_source: "https://app.notion.com/p/powershell-438aa16a5aa4801b8c18cb408041
 
 먼저 Regshot 1.9.0을 실행해 시스템 변경 전후를 비교할 준비를 했다. 비교 결과 화면에는 두 개의 레지스트리 키가 추가된 것으로 표시된다.
 
-[분석 이미지 1 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#86a25cf23f754870be955ea7b900d358)
+![분석 이미지 1](/assets/images/powershell-reverse-shell/001.png)
 
-[분석 이미지 2 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#1c11f921e05749bbb2b46ed1600f065c)
+![분석 이미지 2](/assets/images/powershell-reverse-shell/002.png)
 
 결과에 표시된 경로는 `HKLM\\SYSTEM\\ControlSet001\\Enum\\Root\\LEGACY_PROCEXP152\\0000\\Control` 및 `HKLM\\SYSTEM\\CurrentControlSet\\Enum\\Root\\LEGACY_PROCEXP152\\0000\\Control`이다.
 
@@ -56,19 +56,19 @@ notion_source: "https://app.notion.com/p/powershell-438aa16a5aa4801b8c18cb408041
 
 Kali 화면에서는 `cmd/windows/reverse_powershell` 유형의 페이로드를 준비하고, 콜백 주소를 `192.168.2.50`, 포트를 `4444`로 설정한 흔적이 보인다. 생성 결과는 `PowerShell-3.bat` 파일로 저장되며 화면에 표시된 페이로드 크기는 1,225 bytes다.
 
-[분석 이미지 3 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#2d350157b3374722b68d95ef6d49e62e)
+![분석 이미지 3](/assets/images/powershell-reverse-shell/003.png)
 
 Metasploit 콘솔에서는 `multi/handler`를 사용하고 동일한 페이로드 유형과 리스너 주소·포트를 설정한 상태에서 역방향 TCP 연결을 기다린다.
 
-[분석 이미지 4 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#b6c8b1eef8484364b563fb3fa6052d53)
+![분석 이미지 4](/assets/images/powershell-reverse-shell/004.png)
 
 Windows 대상 폴더에는 `PowerShell-1.bat`부터 `PowerShell-7.bat`까지 여러 배치 파일이 보인다. 이 화면은 대상 측에 관련 파일이 존재한다는 점을 보여주지만, 파일 목록만으로 각 파일의 실행 여부까지 확인할 수 있는 것은 아니다.
 
-[분석 이미지 5 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#4d418d5681f64a97bc02915757c9ec2c)
+![분석 이미지 5](/assets/images/powershell-reverse-shell/005.png)
 
 ## 4. 역방향 TCP 연결과 PowerShell 동작
 
-[분석 이미지 15 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#0724b81754b5460aa3c76a6d7c550aea)
+![분석 이미지 15](/assets/images/powershell-reverse-shell/006.png)
 
 Metasploit에서 확인한 reverse TCP 세션
 
@@ -84,7 +84,7 @@ Metasploit에서 확인한 reverse TCP 세션
 
 즉, PowerShell 자체가 모든 명령을 처리하는 구조라기보다 PowerShell이 TCP 통신과 입출력 중계를 담당하고, 실제 명령 처리는 자식 `cmd.exe`가 수행하는 구조다.
 
-[분석 이미지 6 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#222a11126b1849cb864e33648c66ff23)
+![분석 이미지 6](/assets/images/powershell-reverse-shell/007.png)
 
 이 흐름은 MITRE ATT&CK의 PowerShell 실행 기법인 [T1059.001 - PowerShell](https://attack.mitre.org/techniques/T1059/001/)과 관련된다.
 
@@ -94,9 +94,9 @@ Metasploit에서 확인한 reverse TCP 세션
 
 대상 OS 식별 결과는 Windows 7 Ultimate, 빌드 7601, Service Pack 1로 표시된다. 이어지는 결과 화면에는 익스플로잇이 성공적으로 완료됐다는 메시지와 두 번째 명령 셸 세션이 열린 기록이 보인다.
 
-[분석 이미지 7 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#142f236adce14856992fa04414318f93)
+![분석 이미지 7](/assets/images/powershell-reverse-shell/008.png)
 
-[분석 이미지 8 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#4c33ae32c5b84b2eaff8d2d1cf92bbf7)
+![분석 이미지 8](/assets/images/powershell-reverse-shell/009.png)
 
 이 세션은 앞 절의 PowerShell 역방향 TCP 세션과 다른 세션이다. 두 결과를 하나의 페이로드 실행 과정으로 합쳐 해석하지 않는다.
 
@@ -104,11 +104,11 @@ Metasploit에서 확인한 reverse TCP 세션
 
 Process Explorer 화면에서는 `spoolsv.exe`, `cmd.exe`, `powershell.exe`, `putty.exe`가 계층적으로 표시된다. 화면의 트리 구조는 서비스 프로세스 아래에서 명령 셸과 PowerShell이 이어지고, 그 하위에 `putty.exe`가 나타나는 실행 관계를 관찰하는 자료다.
 
-[분석 이미지 9 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#8360ab396d5142b4864b72f08a9497f7)
+![분석 이미지 9](/assets/images/powershell-reverse-shell/010.png)
 
 Windows 탐색기 화면에서는 `C:\\putty.exe` 파일이 확인된다. 화면에 표시된 크기는 약 8KB다. 파일명만으로 실제 PuTTY 정품인지, 이름만 바꾼 다른 실행 파일인지 판단할 수 없으므로 해시와 디지털 서명, 내부 PE 정보를 별도로 확인해야 한다.
 
-[분석 이미지 10 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#0b14b74a289d42e881aa26d9e3e01141)
+![분석 이미지 10](/assets/images/powershell-reverse-shell/011.png)
 
 ## 7. 레지스트리 Run 키를 이용한 자동 실행
 
@@ -118,9 +118,9 @@ Windows 탐색기 화면에서는 `C:\\putty.exe` 파일이 확인된다. 화면
 
 값의 데이터는 `cmd /c PowerShell ... ShellExecute('c:\\putty.exe')` 형태로 표시된다. 즉, Windows 로그인 시 Run 키가 명령을 실행하고, PowerShell과 COM 기반 ShellExecute를 거쳐 `C:\\putty.exe`를 시작하도록 구성한 흔적이다.
 
-[분석 이미지 11 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#d0d106a5842d496ebfb6ee1e34590c75)
+![분석 이미지 11](/assets/images/powershell-reverse-shell/012.png)
 
-[분석 이미지 12 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#e64b66b134794da3a7427a6a6bfe7c55)
+![분석 이미지 12](/assets/images/powershell-reverse-shell/013.png)
 
 Run 키는 Windows 로그인 시 등록된 프로그램을 자동 실행하는 위치다. 따라서 이 방식은 부팅 초기 단계에서 실행되는 서비스 등록과는 구분해야 한다. HKLM 경로를 수정하려면 관리자 권한이 필요하다.
 
@@ -130,13 +130,13 @@ Run 키는 Windows 로그인 시 등록된 프로그램을 자동 실행하는 �
 
 Windows 재시작 화면을 통해 재부팅 과정을 확인했다.
 
-[분석 이미지 13 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#e262005937974871826ec5f0049cff8e)
+![분석 이미지 13](/assets/images/powershell-reverse-shell/014.png)
 
 재시작 이후 Process Explorer 화면에서도 `putty.exe` 프로세스가 확인된다. 앞서 확인한 Run 키와 파일 경로를 함께 고려하면 로그인 이후 자동 실행이 발생했을 가능성을 뒷받침한다.
 
 다만 프로세스가 존재한다는 사실만으로 Run 키가 해당 프로세스를 실행한 직접 원인이라고 완전히 증명되는 것은 아니다. 확정하려면 프로세스 시작 시각, 명령줄, 부모 PID, 레지스트리 값의 실행 데이터, 파일 생성 시각을 함께 대조해야 한다. 화면의 트리에서는 `explorer.exe` 아래에 `putty.exe`가 표시되는 것으로 보인다.
 
-[분석 이미지 14 — Notion 원본에서 확인](https://app.notion.com/p/438aa16a5aa4801b8c18cb408041e023#af6e667c92ef4b00bdfd8a8c7e3435c9)
+![분석 이미지 14](/assets/images/powershell-reverse-shell/015.png)
 
 ## 10. 보안 관점의 분석과 탐지 포인트
 
