@@ -2,6 +2,7 @@
 layout: post
 title: "LENA Reversing Level 15 — TechScheduler 등록 루틴과 x86 제어 흐름 분석 (2026-12-08)"
 date: 2026-12-08
+permalink: /posts/lena-reversing-level-15-techscheduler-x86/
 categories: [cyber-security, OS]
 ---
 
