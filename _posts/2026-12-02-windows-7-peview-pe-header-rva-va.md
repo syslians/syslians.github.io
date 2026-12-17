@@ -2,6 +2,7 @@
 layout: post
 title: "Windows 7 · PEview 기반 PE 파일 구조 분석 — PE Header, RVA, VA와 가상 메모리 (2026-12-02)"
 date: 2026-12-02
+permalink: /posts/windows-7-peview-pe-header-rva-va/
 categories: [cyber-security, OS]
 ---
 
