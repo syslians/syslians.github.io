@@ -2,6 +2,7 @@
 layout: post
 title: "LENA Reversing Level 10 · 11 — VB 런타임, 문자열 참조와 x86 제어 흐름 분석 (2026-12-07)"
 date: 2026-12-07
+permalink: /posts/lena-reversing-level-10-11-vb-x86/
 categories: [cyber-security, OS]
 ---
 
