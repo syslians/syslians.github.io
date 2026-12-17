@@ -1,0 +1,19 @@
+{% assign category_entries = site.categories | sort %}
+{% if category_entries.size > 0 %}
+  <section class="category-sidebar mb-4" aria-label="Post categories">
+    <h2 class="panel-heading">Categories</h2>
+    <ul class="category-sidebar-list list-unstyled mb-0">
+      {% for category_entry in category_entries %}
+        {% assign category_name = category_entry[0] %}
+        {% assign category_posts = category_entry[1] %}
+        {% assign category_slug = category_name | slugify %}
+        <li class="category-sidebar-item">
+          <a href="{{ '/categories/' | append: category_slug | append: '/' | relative_url }}">
+            <span class="category-sidebar-name">{{ category_name | replace: '-', ' ' }}</span>
+            <span class="category-sidebar-count">{{ category_posts | size }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
