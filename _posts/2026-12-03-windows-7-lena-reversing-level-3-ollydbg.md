@@ -86,7 +86,7 @@ Lena's Reversing Tutorial Level 3의 교육용 실행 파일을 대상으로 정
 
 
 
-[Register.me](http://Register.me) exe 파일을 OllyDBG로 open한다.
+`Register.me` exe 파일을 OllyDBG로 open한다.
 
 
 > 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/42baa16a5aa481e986ced461502c806e)
