@@ -2,6 +2,7 @@
 layout: post
 title: "Windows 7 · Lena's Reversing Tutorial Level 3 — OllyDbg 기반 바이너리 분석 실습 (초안)"
 date: 2026-12-03
+pin: true
 permalink: /posts/windows-7-lena-reversing-level-3-ollydbg/
 categories: [cyber-security, OS]
 ---
