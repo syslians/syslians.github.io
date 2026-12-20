@@ -52,7 +52,7 @@ PE(Portable Executable)는 Windows 실행 파일과 DLL의 내부 구조를 정�
 DLL Injection 동작 흐름 
 </h3>
 
-![분석 이미지 001]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/001.png' | relative_url }})
+![분석 이미지 001](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/001.png)
 
 
 
@@ -60,7 +60,7 @@ DLL Injection 동작 흐름
 
 
 
-![분석 이미지 002]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/002.png' | relative_url }})
+![분석 이미지 002](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/002.png)
 
 
 
@@ -133,13 +133,13 @@ OllyDbg, Process Explorer, Process Monitor, API 모니터링 도구
 </tr>
 </table>
 
-![분석 이미지 003]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/003.png' | relative_url }})
+![분석 이미지 003](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/003.png)
 
 \[sandbox windows xp\]
 
 
 
-![분석 이미지 004]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/004.png' | relative_url }})
+![분석 이미지 004](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/004.png)
 
 \[sandbox windows 7\]
 
@@ -162,7 +162,7 @@ OllyDbg, Process Explorer, Process Monitor, API 모니터링 도구
 
 ## 3.1. HashCalac— 파일 정보 및 무결성
 
-![분석 이미지 005]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/005.png' | relative_url }})
+![분석 이미지 005](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/005.png)
 
 | File | lab01-01.exe |
 | --- | --- |
@@ -177,7 +177,7 @@ OllyDbg, Process Explorer, Process Monitor, API 모니터링 도구
 
 Exeinfo PE를 이용하여 Lab01-01.exe의 분석본의 실행 파일 형식, 개발 환경 및 패킹 여부를 확인하였다. 분석 결과, 패킹이 되어 있지 않으며 <b>Microsoft Visual C++ 9.0 (Visual Studio 2008)</b> 계열의 개발 도구 단서가 있는 32비트 Windows Console 실행 파일임을 확인할 수 있다.
 
-![분석 이미지 006]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/006.png' | relative_url }})
+![분석 이미지 006](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/006.png)
 
 <table>
 <tr>
@@ -216,7 +216,7 @@ x86 Manifest
 
 ### 3.2.2. PEview — PE Signature
 
-![분석 이미지 007]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/007.png' | relative_url }})
+![분석 이미지 007](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/007.png)
 
 
 
@@ -232,7 +232,7 @@ x86 Manifest
 
 ### 3.2.3. PEview — IMAGE\_FILE\_HEADER
 
-![분석 이미지 008]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/008.png' | relative_url }})
+![분석 이미지 008](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/008.png)
 
 | pFile | 필드 | 값 | 설명 |
 | --- | --- | --- | --- |
@@ -254,7 +254,7 @@ TimeDateStamp는 헤더 조작이나 빌드 방식에 따라 실제 제작 시�
 
 - IMAGE\_SECRION\_HEADER.<b>text</b>
 
-![분석 이미지 009]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/009.png' | relative_url }})
+![분석 이미지 009](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/009.png)
 
 | Section | VirtualAddress | VirtualSize | PointerToRawData | SizeOfRawData | Characteristics |
 | --- | --- | --- | --- | --- | --- |
@@ -264,7 +264,7 @@ TimeDateStamp는 헤더 조작이나 빌드 방식에 따라 실제 제작 시�
 
 - IMAGE\_SECRION\_HEADER.<b>rdata</b>
 
-![분석 이미지 010]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/010.png' | relative_url }})
+![분석 이미지 010](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/010.png)
 
 | Section | VirtualAddress | VirtualSize | PointerToRawData | SizeOfRawData | Characteristics |
 | --- | --- | --- | --- | --- | --- |
@@ -276,7 +276,7 @@ TimeDateStamp는 헤더 조작이나 빌드 방식에 따라 실제 제작 시�
 
 - IMAGE\_SECRION\_HEADER.<b>data</b>
 
-![분석 이미지 011]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/011.png' | relative_url }})
+![분석 이미지 011](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/011.png)
 
 | Section | VirtualAddress | VirtualSize | PointerToRawData | SizeOfRawData | Characteristics |
 | --- | --- | --- | --- | --- | --- |
@@ -288,7 +288,7 @@ TimeDateStamp는 헤더 조작이나 빌드 방식에 따라 실제 제작 시�
 
 ### 3.2.5. Dependency Walker — DLL 및 Import 비교
 
-![분석 이미지 012]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/012.png' | relative_url }})
+![분석 이미지 012](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/012.png)
 
 Dependency Walker 또는 동등한 도구를 이용하여 정적 Import DLL과 API 목록을 확인한다.
 
@@ -311,13 +311,13 @@ Dependency Walker 또는 동등한 도구를 이용하여 정적 Import DLL과 A
 
 strings에 악의적인 동작과 관련된 문자열을 확인한다.
 
-![분석 이미지 013]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/013.png' | relative_url }})
+![분석 이미지 013](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/013.png)
 
 
 
 - DLL 정보
 
-![분석 이미지 014]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/014.png' | relative_url }})
+![분석 이미지 014](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/014.png)
 
 
 
@@ -325,7 +325,7 @@ strings에 악의적인 동작과 관련된 문자열을 확인한다.
 
 - 함수 정보
 
-![분석 이미지 015]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/015.png' | relative_url }})
+![분석 이미지 015](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/015.png)
 
 
 
@@ -333,7 +333,7 @@ strings에 악의적인 동작과 관련된 문자열을 확인한다.
 
 PEview를 이용하여 Import Directory와 Import Address Table(IAT)을 확인한다. DLL 이름, 함수명, Hint/Name 및 IAT 엔트리의 RVA를 기록하고 파일 오프셋과 VA를 구분한다.
 
-![분석 이미지 016]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/016.png' | relative_url }})
+![분석 이미지 016](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/016.png)
 
 | DLL | API | pFile | RVA | VA | 기능 |
 | --- | --- | --- | --- | --- | --- |
@@ -363,7 +363,7 @@ IDA에서 Entry Point부터 주요 함수의 호출 관계를 확인한다. 문�
 | DLL 경로 참조부 | 미확인 | DLL 경로 및 문자열 참조 |
 | 스레드 관련 함수 | 미확인 | 원격 스레드 생성 및 실행 흐름 |
 
-![분석 이미지 017]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/017.png' | relative_url }})
+![분석 이미지 017](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/017.png)
 
 
 
@@ -371,13 +371,13 @@ IDA에서 Entry Point부터 주요 함수의 호출 관계를 확인한다. 문�
 main함수 진입점으로 이동하고 코드 흐름을 분석한다. 메인함수 실행 후 코드 초기화를 실행하고 jmp 명령에 따라 loc\_401484주소로 무조건 점프한다. 
 </p>
 
-![분석 이미지 018]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/018.png' | relative_url }})
+![분석 이미지 018](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/018.png)
 
 
 
 xor eax,eax를 통해 eax를 0으로 초기화하고 loc\_40148D로 무조건 점프한다.
 
-![분석 이미지 019]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/019.png' | relative_url }})
+![분석 이미지 019](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/019.png)
 
 
 
@@ -385,7 +385,7 @@ xor eax,eax를 통해 eax를 0으로 초기화하고 loc\_40148D로 무조건 �
 test eax,eax의 결과가 0이므로 jnz에의해 점프하지 않고 다음 명령을 수행한다. 
 </p>
 
-![분석 이미지 020]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/020.png' | relative_url }})
+![분석 이미지 020](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/020.png)
 
 
 
@@ -399,15 +399,15 @@ CreateFileA 함수를 호출해 C:\\\\Windows\\\\System32\\\\kernel32.dll의 파
 
 
 
-![분석 이미지 021]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/021.png' | relative_url }})
+![분석 이미지 021](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/021.png)
 
-![분석 이미지 022]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/022.png' | relative_url }})
+![분석 이미지 022](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/022.png)
 
 <p>
 이어서 MapViewOfFile 함수를 호출해 C:\\\\Windows\\\\System32\\\\kernel32.dll파일에 대한 파일 매핑 객체의 뷰를 생성한다. CreateFileA 함수를 호출해 Lab01-01.dll의 핸들을 얻는다. 핸들을 성공적으로 얻었다면 eax에 핸들 정수가 반환될것이다. 따라서 jnz에의해 loc\_40151B로 점프한다. 
 </p>
 
-![분석 이미지 023]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/023.png' | relative_url }})
+![분석 이미지 023](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/023.png)
 
 <p>
 4015B로 점프하면 MapViewOfFile 함수를 호출해 Lab01-01.dll 파일에 대한 매핑 뷰를 생성한다. 
@@ -421,7 +421,7 @@ Lab01-01.dll에 대한 매핑 뷰가 생성되면 test의 결과 값이 0이 아
 
 
 
-![분석 이미지 024]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/024.png' | relative_url }})
+![분석 이미지 024](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/024.png)
 
 
 
@@ -710,7 +710,7 @@ jbe     loc_4017D4                 ; 앞의 TEST 결과가 0이거나 부호 없
 
 <code>NumberOfFunctions</code>가 <b>0개가 아니기때문에 </b><code>jbe loc_4017D4</code><b>에서 분기하지 않고 다음 명령어 구간인 4017D4가 실행된다. </b>
 
-![분석 이미지 025]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/025.png' | relative_url }})
+![분석 이미지 025](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/025.png)
 
 
 
@@ -809,7 +809,7 @@ Import 루프 종료 후 수정된 메모리 버퍼를 디스크에 반영
 
 0040144E 주소에서 00401484주소로 무조건 점프한다.
 
-![분석 이미지 026]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/026.png' | relative_url }})
+![분석 이미지 026](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/026.png)
 
 
 
@@ -817,13 +817,13 @@ Import 루프 종료 후 수정된 메모리 버퍼를 디스크에 반영
 00401486 주소에서 0040148D 주소로 무조건 점프한다. 
 </p>
 
-![분석 이미지 027]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/027.png' | relative_url }})
+![분석 이미지 027](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/027.png)
 
 
 
 이후 EAX값을 초기화해서 0으로 만든다. JNZ는 0이 아닐때 점프이므로 점프하지 않고 다음 명령어를 실행한다. 004014AC 주소에서 CreateFileA를 호출하여 파일핸들을 얻는다. 호출하기전에 스택에 push된 파라미터를 확인한다.
 
-![분석 이미지 028]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/028.png' | relative_url }})
+![분석 이미지 028](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/028.png)
 
 CreateFileA(FileName, Access, ShareMode, pSecurity, Mode, Attributes, hTemplateFile)
 
@@ -833,7 +833,7 @@ CrearteFileA(”C:\\Windows\\System32\\kernel32.dll”, GENERIC\_READ, FILE\_SHA
 
 레지스터 EAX에서 반환된 값을 확인한다. 1C는 kernel32.dll 파일의  핸들이다.
 
-![분석 이미지 029]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/029.png' | relative_url }})
+![분석 이미지 029](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/029.png)
 
 
 
@@ -841,13 +841,13 @@ CrearteFileA(”C:\\Windows\\System32\\kernel32.dll”, GENERIC\_READ, FILE\_SHA
 004014C3 주소에서 CreateFileMappingA 함수를 호출하여 C:\\Windows\\System32\\kernel32.dll 에 대한 파일 매핑 개체를 생성한다. 
 </p>
 
-![분석 이미지 030]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/030.png' | relative_url }})
+![분석 이미지 030](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/030.png)
 
 
 
 CreateFileMappingA를 호출하기전에 스택에 push된 파라미터들을 확인한다.
 
-![분석 이미지 031]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/031.png' | relative_url }})
+![분석 이미지 031](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/031.png)
 
 
 
@@ -859,19 +859,19 @@ CreateFileMappingA(0000001C, NULL, PAGE\_READONLY, 0, 0, NULL)
 
 CreatFileMappingA를 호출후 EAX에서 반환된 값을 확인한다. 리턴값은 매핑된 kernel32.dll의 파일 매핑 개체 핸들이다.
 
-![분석 이미지 032]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/032.png' | relative_url }})
+![분석 이미지 032](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/032.png)
 
 
 
 004014D4 주소에서 MapViewOfFile을 호출한여 C:\\Windows\\System32\\kernel32.dll 에 대한 파일 매핑 개체뷰를 생성한다.
 
-![분석 이미지 033]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/033.png' | relative_url }})
+![분석 이미지 033](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/033.png)
 
 
 
 MapViewOfFile함수를 호출하기 전 스택에 push된 파라미터들을 확인한다.
 
-![분석 이미지 034]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/034.png' | relative_url }})
+![분석 이미지 034](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/034.png)
 
 
 
@@ -883,19 +883,19 @@ MapViewOfFile(00000010, FILE\_MAP\_READ, 0, 0, 0)
 
 함수 호출이후 eax에 반환된값을 확인한다. 리턴값은 매핑된 파일개체 뷰의 시작 주소이다.
 
-![분석 이미지 035]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/035.png' | relative_url }})
+![분석 이미지 035](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/035.png)
 
 
 
 004014F0 주소에서 CreateFileA 함수를 호출하여 Lab01-01.dll의 파일 핸들을 얻는다.
 
-![분석 이미지 036]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/036.png' | relative_url }})
+![분석 이미지 036](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/036.png)
 
 
 
 CreateFileA를 호출하기전에 스택에 push된 파라미터들을 확인한다.
 
-![분석 이미지 037]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/037.png' | relative_url }})
+![분석 이미지 037](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/037.png)
 
 
 
@@ -909,7 +909,7 @@ CreateFileA(”Lab01-01.dll”, GENERIC\_ALL, FILE\_SHARE\_READ, NULL, OPEN\_EXI
 
 eax에 반환된 값은 Lab01-01.dll의 파일 핸들이다.
 
-![분석 이미지 038]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/038.png' | relative_url }})
+![분석 이미지 038](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/038.png)
 
 
 
@@ -917,7 +917,7 @@ eax에 반환된 값은 Lab01-01.dll의 파일 핸들이다.
 Lab01-01.dll에서 핸들을 획득했다면 CMP EAX, -1 의 값이 0이 아니므로 JNZ에 의해 00401503 주소로 점프하여 exit을 건너뛴다. 즉, 프로그램이 종료하지 않고 계속된다. 
 </p>
 
-![분석 이미지 039]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/039.png' | relative_url }})
+![분석 이미지 039](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/039.png)
 
 
 
@@ -925,13 +925,13 @@ Lab01-01.dll에서 핸들을 획득했다면 CMP EAX, -1 의 값이 0이 아니�
 0040150C 주소에서 CreateFileMAppingA 함수를 호출하여 Lab01-01.dll에 대한 파일 매핑 개체를 생성한다. 
 </p>
 
-![분석 이미지 040]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/040.png' | relative_url }})
+![분석 이미지 040](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/040.png)
 
 
 
 함수를 호출하기전에 스택에 push된 파라미터를 확인한다. 0012FEE4 스택 주소에 28(Lab01-01.dll의 핸들)이 psuh되어 있다.
 
-![분석 이미지 041]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/041.png' | relative_url }})
+![분석 이미지 041](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/041.png)
 
 
 
@@ -939,19 +939,19 @@ Lab01-01.dll에서 핸들을 획득했다면 CMP EAX, -1 의 값이 0이 아니�
 CreateFileMappingA 함수의 리턴값을 EAX에서 확인한다. 2C는 Lab01-01.dll의 파일 매핑개체의 핸들이다. 
 </p>
 
-![분석 이미지 042]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/042.png' | relative_url }})
+![분석 이미지 042](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/042.png)
 
 
 
 CreateFimeMappingA의 결과값이 2c 핸들이고, 이를 CMP EAX, -1 하면 0이 아니므로 JNZ에 의해 점프한다.
 
-![분석 이미지 043]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/043.png' | relative_url }})
+![분석 이미지 043](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/043.png)
 
 
 
 00401525 주소에서 MapViewOfFile함수를 호출하여 Lab01-01.dll에 대한 파일 매핑 개체 뷰를 생성한다.
 
-![분석 이미지 044]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/044.png' | relative_url }})
+![분석 이미지 044](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/044.png)
 
 
 
@@ -959,25 +959,25 @@ CreateFimeMappingA의 결과값이 2c 핸들이고, 이를 CMP EAX, -1 하면 0�
 MapViewOfFile함수를 호출하기 전 스택에 push된 값을 확인한다. 
 </p>
 
-![분석 이미지 045]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/045.png' | relative_url }})
+![분석 이미지 045](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/045.png)
 
 
 
 MapVIewOfFile함수의 리턴값을 확인한다. 리턴값은 매핑된 뷰의 시작 주소이다.
 
-![분석 이미지 046]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/046.png' | relative_url }})
+![분석 이미지 046](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/046.png)
 
 
 
 Lab01-01.dll에 대한 매핑 개체 뷰가 생성되면 리턴값이 0이 아니므로 JNZ에 의해 점프하여 프로그램이 지속된다.
 
-![분석 이미지 047]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/047.png' | relative_url }})
+![분석 이미지 047](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/047.png)
 
 
 
 00401538로 이동되었다면 004017D4로 이동하고 브레이크 포인트를 건다.
 
-![분석 이미지 048]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/048.png' | relative_url }})
+![분석 이미지 048](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/048.png)
 
 
 
@@ -985,21 +985,21 @@ Lab01-01.dll에 대한 매핑 개체 뷰가 생성되면 리턴값이 0이 아�
 40107D4 주소에서 kernel32.dll의 핸들을 해제하기 전에 스택에 push된 hobject값을 확인한다. 
 </p>
 
-![분석 이미지 049]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/049.png' | relative_url }})
+![분석 이미지 049](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/049.png)
 
 
 
 eax에서 closeHandle의 반환값을 확인한다. 01이면 성공적으로 해제되었다는 의미이다.
 
-![분석 이미지 050]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/050.png' | relative_url }})
+![분석 이미지 050](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/050.png)
 
 
 
 004017E5 주소에서 CloseHandle을 호출해 Lab01-01.dll의 CloseHandle하기전에 스택에 push된 값을 확인한다. 28은 Lab01-01.dll의 핸들이다.
 
-![분석 이미지 051]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/051.png' | relative_url }})
+![분석 이미지 051](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/051.png)
 
-![분석 이미지 052]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/052.png' | relative_url }})
+![분석 이미지 052](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/052.png)
 
 
 
@@ -1007,7 +1007,7 @@ eax에서 closeHandle의 반환값을 확인한다. 01이면 성공적으로 해
 eax에 반환된값을 확인하여 CloseHandle 성공여부를 판단한다. 
 </p>
 
-![분석 이미지 053]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/053.png' | relative_url }})
+![분석 이미지 053](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/053.png)
 
 ## 4.1. 현재까지 확인된 동작 정리
 
@@ -1025,7 +1025,7 @@ CreateFileMappingA로 kernel32.dll을 매핑한뒤 MapviewofFile은 kernel32.dll
  아래 <code>This program cannot be run in DOS mode</code> ASCII로 보여 mz 헤더인것을 확인할 수 있다.<br /><br />이 예제에서 중요한 점은<code>CreateFileMappingA</code> 의Protection 파라미터에 <code>SEC_IMAGE</code>(0x01000000)가 없고 <code>PAGE_READONLY</code>만 있으므로, <code>MapViewOfFile</code>이 돌려주는 <code>0x00410000</code>은 디스크 파일을 그대로 올린 뷰이다. 아래 코드 영역에서 실제로 Push 된 파라미터들을 확인한다.
 </p>
 
-![분석 이미지 054]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/054.png' | relative_url }})
+![분석 이미지 054](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/054.png)
 
 
 
@@ -1039,9 +1039,9 @@ CreateFileMappingA로 kernel32.dll을 매핑한뒤 MapviewofFile은 kernel32.dll
 
 
 
-![분석 이미지 055]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/055.png' | relative_url }})
+![분석 이미지 055](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/055.png)
 
-![분석 이미지 056]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/056.png' | relative_url }})
+![분석 이미지 056](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/056.png)
 
 
 
@@ -1051,7 +1051,7 @@ PE 시그니쳐 주소는 Base + 0xF0을 더해서 구할수 있다.
 
 <b> 0x00410000 + 0xF0 = 0x004100F0(PeSignature Address)</b>
 
-![분석 이미지 057]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/057.png' | relative_url }})
+![분석 이미지 057](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/057.png)
 
 
 
@@ -1059,27 +1059,27 @@ PE 시그니쳐 주소는 Base + 0xF0을 더해서 구할수 있다.
 
 <b>주소 범위: 004100F0 \~ 004101E7</b><br />
 
-![분석 이미지 058]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/058.png' | relative_url }})
+![분석 이미지 058](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/058.png)
 
 <columns>
 <column ratio="50">
-![분석 이미지 059]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/059.png' | relative_url }})
+![분석 이미지 059](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/059.png)
 
-![분석 이미지 060]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/060.png' | relative_url }})
+![분석 이미지 060](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/060.png)
 </column>
 <column ratio="50">
-![분석 이미지 061]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/061.png' | relative_url }})
+![분석 이미지 061](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/061.png)
 
-![분석 이미지 062]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/062.png' | relative_url }})
+![분석 이미지 062](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/062.png)
 </column>
 </columns>
 
 <columns>
 <column ratio="50">
-![분석 이미지 063]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/063.png' | relative_url }})
+![분석 이미지 063](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/063.png)
 </column>
 <column ratio="50">
-![분석 이미지 064]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/064.png' | relative_url }})
+![분석 이미지 064](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/064.png)
 
 
 </column>
@@ -1173,7 +1173,7 @@ PE 시그니쳐 주소는 Base + 0xF0을 더해서 구할수 있다.
 
 IMAGE\_EXPORT\_DIRECTORY의 구조체 범위는 <code>00411A2C ~ 00411A53</code>(40바이트)이다. 그 뒤 <code>00411A54</code>부터 EAT가 바로 이어진다.
 
-![분석 이미지 065]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/065.png' | relative_url }})
+![분석 이미지 065](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/065.png)
 
 각 RVA는 <code>RVA + 0x0040F400</code>으로 주소가 나옵니다. <code>.text</code> 섹션에서 <code>0x00410000 - 0x1000 + 0x400</code>을 적용한 값이다.
 
@@ -1190,17 +1190,17 @@ IMAGE\_EXPORT\_DIRECTORY의 구조체 범위는 <code>00411A2C ~ 00411A53</code>
 <code>0x00413F8E</code> 에서 DLL을 확인해보면 KERNEL32.dll과 그 뒤에 함수들의 문자열이 기록되어 있다. 
 </p>
 
-![분석 이미지 066]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/066.png' | relative_url }})
+![분석 이미지 066](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/066.png)
 
 정적분석에서 확인했던 kernel32.dll의 함수 목록과 맞는지 비교하면 같은것을 확인할 수 있다.
 
-![분석 이미지 067]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/067.png' | relative_url }})
+![분석 이미지 067](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/067.png)
 
 
 
 마찬가지로 Lab01-01.dll을 PAGE\_READWRITE로 매핑한뒤 MapViewOfFile이 리턴한 EAX에 Lab01-01.dll의 시작주소(004100000)를 기록한다. 이 주소값이 덮어쓰기 대상 버퍼의 시작점이다.<br />
 
-![분석 이미지 068]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/068.png' | relative_url }})
+![분석 이미지 068](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/068.png)
 
 
 
@@ -1208,11 +1208,11 @@ IMAGE\_EXPORT\_DIRECTORY의 구조체 범위는 <code>00411A2C ~ 00411A53</code>
 
 004017F4 주소에서 CopyFileA 함수를 호출한다. 호출하기전에 stack에 push된 파라미터들을 확인한다.
 
-![분석 이미지 069]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/069.png' | relative_url }})
+![분석 이미지 069](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/069.png)
 
 
 
-![분석 이미지 070]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/070.png' | relative_url }})
+![분석 이미지 070](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/070.png)
 
 
 
@@ -1224,19 +1224,19 @@ CopyFileA(”Lab01-01.dll”, “C:\\windows\\system32\\kerne132.dll”)
 
 함수 실행후 eax값을 확인한다. 01이면 성공이다.
 
-![분석 이미지 071]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/071.png' | relative_url }})
+![분석 이미지 071](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/071.png)
 
 
 
 C:\\windows\\system32 아래 경로에 kerne132.dll이 복사되었는지 확인한다.
 
-![분석 이미지 072]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/072.png' | relative_url }})
+![분석 이미지 072](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/072.png)
 
 
 
 hashcalc를 활용하여 Lab01-01.dll과 sysetm32아래의 kerne132.dll이 같은지 확인한다.
 
-![분석 이미지 073]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/073.png' | relative_url }})
+![분석 이미지 073](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/073.png)
 
 
 
@@ -1244,7 +1244,7 @@ hashcalc를 활용하여 Lab01-01.dll과 sysetm32아래의 kerne132.dll이 같�
 0040180B 주소에서 004011E0 함수를 호출한다. 이 함수가 호출되면 system32/kernel32.dll 대신 system32.kerne132.dll을 실행하게 된다. 
 </p>
 
-![분석 이미지 074]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/074.png' | relative_url }})
+![분석 이미지 074](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/074.png)
 
 
 
@@ -1256,13 +1256,13 @@ hashcalc를 활용하여 Lab01-01.dll과 sysetm32아래의 kerne132.dll이 같�
 
 <br /><br />
 
-![분석 이미지 075]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/075.png' | relative_url }})
+![분석 이미지 075](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/075.png)
 
 
 
 ## 4.3. <b>Import Table 재귀 루틴 관련 동작</b>
 
-![분석 이미지 076]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/076.png' | relative_url }})
+![분석 이미지 076](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/076.png)
 
 
 
@@ -1272,9 +1272,9 @@ hashcalc를 활용하여 Lab01-01.dll과 sysetm32아래의 kerne132.dll이 같�
 
 <code>004011E0</code> 함수는 <b>깊이 제한을 두면서 폴더를 재귀 탐색하고, </b><b><code>.exe</code></b><b> 파일을 발견할 때마다 PE Import 패치 함수(</b><b><code>004010A0</code></b><b>)를 호출하여 실행파일의 import table을 수정하는 파일 탐색·전파 루틴이다. </b>
 
-![분석 이미지 077]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/077.png' | relative_url }})
+![분석 이미지 077](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/077.png)
 
-![분석 이미지 078]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/078.png' | relative_url }})
+![분석 이미지 078](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/078.png)
 
 
 
@@ -1284,7 +1284,7 @@ hashcalc를 활용하여 Lab01-01.dll과 sysetm32아래의 kerne132.dll이 같�
 00401806 | PUSH Lab01-01.00403044 ; ASCII "C:\*"
 ```
 
-![분석 이미지 079]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/079.png' | relative_url }})
+![분석 이미지 079](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/079.png)
 
 
 
@@ -1373,7 +1373,7 @@ void walk(const char *pattern, int depth)
 
 
 
-![분석 이미지 080]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/080.png' | relative_url }})
+![분석 이미지 080](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/080.png)
 
 
 
@@ -1384,7 +1384,7 @@ void walk(const char *pattern, int depth)
 
 
 
-![분석 이미지 081]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/081.png' | relative_url }})
+![분석 이미지 081](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/081.png)
 
 - <b><code>JG</code></b><b> (Jump if Greater):</b> 직전 비교(<code>CMP EAX, 7</code>)에서 <code>EAX</code>(<code>depth</code> 값)가 <code>7</code>보다 크면 점프한다. (부호 있는 정수 비교 기준, <code>EAX > 7</code>)
 - <b><code>0F8F 3D020000</code></b><b> :</b> eax값이 7보다 크면 현재 위치에서 <code>0x23D</code> 바이트 떨어진 <code>0x00401434</code> 주소로 분기한다. 현재는 eax가 7보다 작기 때문에 다음 명령어를 실행한다.
@@ -1392,7 +1392,7 @@ void walk(const char *pattern, int depth)
 
 
 
-![분석 이미지 082]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/082.png' | relative_url }})
+![분석 이미지 082](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/082.png)
 
 깊이 검사를 통과한 뒤 <b>검색 패턴 인자를 꺼내고 </b><b><code>WIN32_FIND_DATAA</code></b><b>구조체 주소를 준비한후</b><b><code>FindFirstFileA</code></b><b>를 호출하는 부분이다. 성공을 하면 WIN32\_FIND\_DATAA 구조체의 시작주소를 반환.</b>
 
@@ -1400,23 +1400,23 @@ void walk(const char *pattern, int depth)
 
 - <code>[ESP+158]</code>에 저장된 값(<code>00403044</code>, 즉 <code>"C:\*"</code> 문자열 포인터)을 <code>EBP</code>에 읽어들여서 스택 프레임 기준을 설정한다.
 
-![분석 이미지 083]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/083.png' | relative_url }})
+![분석 이미지 083](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/083.png)
 
-![분석 이미지 084]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/084.png' | relative_url }})
+![분석 이미지 084](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/084.png)
 
 ```c++
 004011FE | 8D4424 14 | LEA EAX, DWORD PTR SS:[ESP+14] 
 ```
 
 <p>
-![분석 이미지 085]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/085.png' | relative_url }})
+![분석 이미지 085](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/085.png)
 
 - <code>LEA</code>(Load Effective Address)로 <code>[ESP+14]</code>의 <b>메모리 주소 자체</b>를 <code>EAX</code>에 계산해 넣는다.
-  ![분석 이미지 086]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/086.png' | relative_url }})
+  ![분석 이미지 086](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/086.png)
 - 이 스택 영역(<code>ESP+14</code>부터 시작)이 <code>FindFirstFileA</code>가 결과를 채워 넣을 지역 변수 <code>WIN32_FIND_DATAA</code> 구조체 버퍼이다.
 </p>
 
-![분석 이미지 087]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/087.png' | relative_url }})
+![분석 이미지 087](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/087.png)
 
 ```c++
 00401202 | 50 | PUSH EAX // lpFindFileData두번째 인자 WIN32_FIND_DATAA 구조체 시작 주소 0012FdB0
@@ -1427,7 +1427,7 @@ void walk(const char *pattern, int depth)
 - <code>FindFirstFileA</code>의 두 번째 인자 <code>lpFindFileData</code> (<code>pFindFileData</code>)인 <code>&fd</code> 구조체 주소를 스택에 푸시.
 - <code>FindFirstFileA</code>의 첫 번째 인자 <code>lpFileName</code> (<code>FileName</code>)인 <code>"C:\*"</code> 문자열 포인터(<code>00403044</code>)를 스택에 푸시.
 
-![분석 이미지 088]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/088.png' | relative_url }})
+![분석 이미지 088](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/088.png)
 
 
 
@@ -1439,13 +1439,13 @@ void walk(const char *pattern, int depth)
 
 <code>FindFirstFileA</code> 호출 직후 eax값을 확인해 정상적으로 핸들을 반환받았는지 확인한다. 성공이면 정수를 반환받고, 실패하면 -1을 반환받는다.
 
-![분석 이미지 089]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/089.png' | relative_url }})
+![분석 이미지 089](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/089.png)
 
 
 
 호출 이후에 0012FDB0에서<b>WIN32\_FIND\_DATA 구조체를 확인해</b> 파일검색 결과를 확인한다. 0012FDB0에는 <b>10 00 00 00 이라는 값이 들어있다.</b>
 
-![분석 이미지 090]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/090.png' | relative_url }})
+![분석 이미지 090](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/090.png)
 
 
 
@@ -1469,11 +1469,11 @@ FILE_ATTRIBUTE_ARCHIVE   = 00000020h
 
 <code>cFileName</code><b> 필드의 시작 주소 0012FDDC에서 파일명을 확인한다.</b>
 
-![분석 이미지 091]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/091.png' | relative_url }})
+![분석 이미지 091](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/091.png)
 
 
 
-![분석 이미지 092]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/092.png' | relative_url }})
+![분석 이미지 092](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/092.png)
 
 <h2>
 Next step 
@@ -1483,7 +1483,7 @@ Next step
 findFirstA의 검색 결과가 디렉토리인것을 확인했으니 탐색 함수를 재귀 호출하여 다시 검색해야 한다. 
 </p>
 
-![분석 이미지 093]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/093.png' | relative_url }})
+![분석 이미지 093](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/093.png)
 
 
 
@@ -1499,7 +1499,7 @@ findFirstA의 검색 결과가 디렉토리인것을 확인했으니 탐색 함�
 
 정상적으로 디렉토리명을 찾았으니 <b>00401219</b>에서 디렉토리의 속성값을 검사해서 디렉토리인지 파일인지 확인한다. <code>WIN32_FIND_DATAA.dwFileAttributes</code> 첫 1바이트와 비트마스크 <code>0x10</code>(<code>16</code>, <code>FILE_ATTRIBUTE_DIRECTORY</code>)을 비트 단위 <code>AND</code> 연산(<code>TEST</code>)한다.
 
-![분석 이미지 094]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/094.png' | relative_url }})
+![분석 이미지 094](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/094.png)
 
 
 
@@ -1525,7 +1525,7 @@ findFirstA의 검색 결과가 디렉토리인것을 확인했으니 탐색 함�
 
 
 
-![분석 이미지 095]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/095.png' | relative_url }})
+![분석 이미지 095](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/095.png)
 
 ```c++
 00401224 | BE 40304000 | MOV ESI, Lab01-01.00403040
@@ -1539,7 +1539,7 @@ findFirstA의 검색 결과가 디렉토리인것을 확인했으니 탐색 함�
 </ul>
 </p>
 
-![분석 이미지 096]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/096.png' | relative_url }})
+![분석 이미지 096](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/096.png)
 
 ```c++
 00401229 | 8D4424 40 | LEA EAX, DWORD PTR SS:[ESP+40]
@@ -1571,19 +1571,19 @@ typedef struct _WIN32_FIND_DATAA {
 
 <b>LEA EAX, DWORD PTR SS:\[ESP+40\] 는 이동작을 수행하는 것이고, 73c9a26c022805746b3595d8</b> 라는 디렉토리를 찾은것이다.
 
-![분석 이미지 097]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/097.png' | relative_url }})
+![분석 이미지 097](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/097.png)
 
 
 
 C: 하위에 해당 디렉토리가 있는지 확인한다.
 
-![분석 이미지 098]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/098.png' | relative_url }})
+![분석 이미지 098](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/098.png)
 
 
 
 
 
-![분석 이미지 099]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/099.png' | relative_url }})
+![분석 이미지 099](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/099.png)
 
 
 
@@ -1597,7 +1597,7 @@ C: 하위에 해당 디렉토리가 있는지 확인한다.
 
 
 
-![분석 이미지 100]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/100.png' | relative_url }})
+![분석 이미지 100](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/100.png)
 
 
 
@@ -1609,7 +1609,7 @@ C: 하위에 해당 디렉토리가 있는지 확인한다.
 - <code>0x00403040</code>에 있는 <code>"."</code>의 첫 글자 <code>'.'</code>(ASCII <code>0x2E</code>)를 <code>BL</code>에 읽는다.
 </p>
 
-![분석 이미지 101]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/101.png' | relative_url }})
+![분석 이미지 101](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/101.png)
 
 ```c++
 00401231 MOV CL, DL (00401231) //
@@ -1618,7 +1618,7 @@ C: 하위에 해당 디렉토리가 있는지 확인한다.
 - CL에 0x37('7')을 복사
 - <code>MOV CL, DL</code>을 실행하는 이유는 <b>두 문자가 같을 때(</b><b><code>CMP DL, BL</code></b><b> 통과 시) 그 문자가 문자열의 끝인 널 문자(</b><b><code>0x00</code></b><b> / </b><b><code>'\0'</code></b><b>)인지 판별하기 위해 현재 바이트 값을 </b><b><code>CL</code></b><b>에 남겨두는 것</b>
 
-![분석 이미지 102]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/102.png' | relative_url }})
+![분석 이미지 102](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/102.png)
 
 <p>
 
@@ -1626,7 +1626,7 @@ C: 하위에 해당 디렉토리가 있는지 확인한다.
 
 </p>
 
-![분석 이미지 103]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/103.png' | relative_url }})
+![분석 이미지 103](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/103.png)
 
 ```c++
 00401233   CMP DL, BL
@@ -1634,9 +1634,9 @@ C: 하위에 해당 디렉토리가 있는지 확인한다.
 
 - <code>0x37 - 0x2E = 0x09</code> (0이 아님) → <code>ZF = 0</code>이 된다.
 
-![분석 이미지 104]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/104.png' | relative_url }})
+![분석 이미지 104](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/104.png)
 
-![분석 이미지 105]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/105.png' | relative_url }})
+![분석 이미지 105](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/105.png)
 
 ```c++
 JNZ SHORT Lab01-01.00401255 (00401235)
@@ -1651,11 +1651,11 @@ JNZ SHORT Lab01-01.00401255 (00401235)
  <code>00401255</code> \~ <code>0040125A</code>는 컴파일러(특히 MSVC 계열)가 <b>비교 결과(</b><b><code>CF</code></b><b> 플래그)를 </b><b><code>EAX</code></b><b>의 </b><b><code>-1</code></b><b>, </b><b><code>0</code></b><b>, </b><b><code>+1</code></b><b> (즉 </b><b><code>strcmp</code></b><b> 스타일의 3값 반환 형태 또는 불리언/부호 플래그)로 변환하기 위해 자주 쓰는 전형적인 캐리 플래그(</b><b><code>CF</code></b><b>) 트릭이다.</b>
 </p>
 
-![분석 이미지 106]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/106.png' | relative_url }})
+![분석 이미지 106](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/106.png)
 
 <code>SBB dst, src</code>는 <b><code>dst = dst - (src + CF)</code></b>(Subtract with Borrow)를 수행한다. 직전 비교(<code>CMP</code> 등)에서 설정된 Carry Flag(<code>CF</code>)가 핵심이다.
 
-![분석 이미지 107]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/107.png' | relative_url }})
+![분석 이미지 107](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/107.png)
 
 ```c++
 00401255 | 1BC0 | SBB EAX, EAX
@@ -1672,7 +1672,7 @@ JNZ SHORT Lab01-01.00401255 (00401235)
 - 직전 줄에서 <b><code>CF == 0</code></b><b>이었던 경우:</b> <code>0 + 1 - 0 = +1</code> (<code>EAX = 1</code>)
 - 직전 줄에서 <b><code>CF == 1</code></b><b>이었던 경우:</b> <code>-1 + 1 - 1 = -1</code> (<code>EAX = -1</code>, <code>0xFFFFFFFF</code>)
 
-![분석 이미지 108]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/108.png' | relative_url }})
+![분석 이미지 108](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/108.png)
 
 ```c++
 0040125A | 85C0 | TEST EAX, EAX
@@ -1692,7 +1692,7 @@ JNZ SHORT Lab01-01.00401255 (00401235)
 
 <code>0040125C</code>의 <code>JE</code>를 건너뛰고 내려온 뒤, 이제 <b>상위 디렉터리 </b><b><code>".."</code></b><b>와 </b><b><code>fd.cFileName</code></b><b>을 비교하기 위한 레지스터 세팅 단계</b>로 들어왔다.<br /><br />
 
-![분석 이미지 109]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/109.png' | relative_url }})
+![분석 이미지 109](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/109.png)
 
 
 
@@ -1702,7 +1702,7 @@ JNZ SHORT Lab01-01.00401255 (00401235)
 
 - <code>.rdata</code>/<code>.data</code> 섹션에 있는 ASCII 문자열 <code>".."</code>(<code>2E 2E 00</code>)의 시작 주소 <code>0x0040303C</code>를 <code>ESI</code>에 적재한다.
 
-![분석 이미지 110]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/110.png' | relative_url }})
+![분석 이미지 110](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/110.png)
 
 
 
@@ -1713,28 +1713,28 @@ JNZ SHORT Lab01-01.00401255 (00401235)
 - 스택 프레임의 <code>WIN32_FIND_DATAA.cFileName</code> 시작 주소(<code>[ESP+40]</code>)를 다시 <code>EAX</code>에 계산해 넣는다.
 - 이전 <code>"."</code> 비교 루프(<code>0040122D</code>\~)와 <code>00401255</code>\~<code>0040125A</code>의 <code>SBB</code>/<code>TEST</code> 구간을 거치면서 <code>EAX</code> 값이 바뀌었거나(또는 루프 진행으로 포인터가 이동했거나) 부호/비교 결과로 쓰였기 때문에, <b>다시 </b><b><code>cFileName</code></b><b> 첫 글자부터 비교하려고 시작 주소를 재장전</b>하는것 같다,
 
-![분석 이미지 111]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/111.png' | relative_url }})
+![분석 이미지 111](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/111.png)
 
 
 
 한 번의 반복(<code>0040126B</code> → <code>0040128D</code>)에서 <code>[EAX]</code>와 <code>[ESI]</code>의 <b>짝수 오프셋(</b><b><code>+0</code></b><b>)</b>, 이어서 <b><code>+1</code></b><b> 오프셋</b>을 차례로 비교한 뒤, 둘 다 같고 문자열 끝(<code>0x00</code>)이 아니면 포인터를 <code>2</code>씩 더해(<code>ADD EAX, 2</code> / <code>ADD ESI, 2</code>) 다음 쌍으로 넘어간다.
 
-![분석 이미지 112]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/112.png' | relative_url }})
+![분석 이미지 112](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/112.png)
 
 
 
-![분석 이미지 113]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/113.png' | relative_url }})
+![분석 이미지 113](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/113.png)
 
 ### 4.4.1. 첫 번째 문자(<code>+0</code>) 비교 및 널 문자 검사 (<code>0040126B</code> \~ <code>00401277</code>)
 
 - <code>0040126B</code>: <code>MOV DL, BYTE PTR DS:[EAX]</code> — <code>cFileName</code> 현재 바이트 로드
 - <code>0040126D</code>: <code>MOV BL, BYTE PTR DS:[ESI]</code> — <code>".."</code>(<code>0x0040303C</code>) 현재 바이트 로드
 
-![분석 이미지 114]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/114.png' | relative_url }})
+![분석 이미지 114](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/114.png)
 
-![분석 이미지 115]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/115.png' | relative_url }})
+![분석 이미지 115](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/115.png)
 
-![분석 이미지 116]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/116.png' | relative_url }})
+![분석 이미지 116](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/116.png)
 
 - <code>0040126F</code>: <code>MOV CL, DL</code> — <code>DL</code> 값을 <code>CL</code>에 백업
 
@@ -1744,7 +1744,7 @@ JNZ SHORT Lab01-01.00401255 (00401235)
 00401271: CMP DL, BL — 두 문자 비교
 ```
 
-![분석 이미지 117]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/117.png' | relative_url }})
+![분석 이미지 117](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/117.png)
 
 
 
@@ -1758,11 +1758,11 @@ JNZ SHORT Lab01-01.00401255 (00401235)
 </li>
 </ul>
 
-![분석 이미지 118]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/118.png' | relative_url }})
+![분석 이미지 118](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/118.png)
 
 
 
-![분석 이미지 119]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/119.png' | relative_url }})
+![분석 이미지 119](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/119.png)
 
 
 
@@ -1858,10 +1858,10 @@ JNZ SHORT Lab01-01.00401255 (00401235)
 
 <columns>
 <column ratio="50">
-![분석 이미지 120]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/120.png' | relative_url }})
+![분석 이미지 120](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/120.png)
 </column>
 <column ratio="50">
-![분석 이미지 121]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/121.png' | relative_url }})
+![분석 이미지 121](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/121.png)
 </column>
 </columns>
 
@@ -1897,9 +1897,9 @@ JNZ SHORT Lab01-01.00401255 (00401235)
 - 결과적으로 <code>EDX</code>가 가리키는 힙 버퍼에는 <b><code>"C:\73c9a26c022805746b3595d8\*"</code></b> 형태의 다음 단계 탐색용 와일드카드 경로가 완성된다.
 </p>
 
-![분석 이미지 122]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/122.png' | relative_url }})
+![분석 이미지 122](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/122.png)
 
-![분석 이미지 123]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/123.png' | relative_url }})
+![분석 이미지 123](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/123.png)
 
 
 
@@ -1938,7 +1938,7 @@ JNZ SHORT Lab01-01.00401255 (00401235)
 
 테스트를 위해 현재 경로 C:\\73c9a26c022805746b3595d8 아래의 amd64 폴더 아래에 MsgBox.exe 파일을 만들고 동적분석을 진행한다.
 
-![분석 이미지 124]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/124.png' | relative_url }})
+![분석 이미지 124](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/124.png)
 
 
 
@@ -1958,7 +1958,7 @@ JNZ SHORT Lab01-01.00401255 (00401235)
 
 3. 드디어 <code>.exe</code> 파일(<code>MsgBox.exe</code>)이 매칭되어 <code>0x004010A0</code> 내부의 파일 매핑 구간(<code>004010BB</code>)까지 진입한 상태이다. 스택 창에 <code>CreateFileA</code> 인자들이 정확히 잡혀 있으며, 대상 파일 경로가 <code>C:\73c9a26c022805746b3595d8\amd64\MsgBox.exe</code>로 조합된 것이 확인된다.<br />
 
-![분석 이미지 125]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/125.png' | relative_url }})
+![분석 이미지 125](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/125.png)
 
 
 
@@ -1967,7 +1967,7 @@ JNZ SHORT Lab01-01.00401255 (00401235)
 1. <b><code>004010D0 | CALL CreateFileMappingA</code></b>: 열린 파일 핸들을 기반으로 읽기/쓰기 가능(<code>PAGE_READWRITE</code>, <code>4</code>)한 파일 매핑 객체를 만든다
 2. <b><code>004010E6 | CALL MapViewOfFile</code></b>: 매핑 객체를 현재 프로세스 가상 주소 공간(<code>FILE_MAP_READ | FILE_MAP_WRITE</code> 계열 <code>0F001F</code>)에 올려 시작 주소(3D0000)를 <code>EAX</code>에 받고, <code>004010EC</code>에서 <code>ESI</code>로 옮긴 뒤 <code>004010EE</code> (<code>TEST ESI, ESI</code>)로 성공 여부를 검사한다.
 
-![분석 이미지 126]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/126.png' | relative_url }})
+![분석 이미지 126](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/126.png)
 
 
 
@@ -1977,7 +1977,7 @@ JNZ SHORT Lab01-01.00401255 (00401235)
    - <code>CreateFileA(GENERIC_ALL)</code> → <code>CreateFileMappingA(PAGE_READWRITE)</code> → <code>MapViewOfFile</code>로 <b>대상 </b><b><code>.exe</code></b><b> 파일을 메모리에 매핑한다.</b>
    - <code>PE</code> 헤더(<code>"PE\0\0"</code>, <code>0x4550</code>)를 검증한 뒤, <code>0x00401040</code>(RVA → 파일 오프셋 변환 헬퍼)을 이용해 임포트/구조체 항목을 순회한다
 
-   ![분석 이미지 127]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/127.png' | relative_url }})
+   ![분석 이미지 127](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/127.png)
 
    
 
@@ -1991,17 +1991,17 @@ JNZ SHORT Lab01-01.00401255 (00401235)
    즉, <b>RVA가 </b><b><code>.rdata</code></b><b> 섹션 내에서 떨어진 상대 거리(</b><b><code>RVA - VirtualAddress</code></b><b>)를 구한 뒤, 파일 내 원시 위치(</b><b><code>PointerToRawData</code></b><b>)와 매핑 베이스(</b><b><code>ESI</code></b><b>)를 더해 실제 매핑된 버퍼 주소</b>를 만들어낸다.  <br /><br /><br /><br />
    </p>
 
-   ![분석 이미지 128]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/128.png' | relative_url }})
+   ![분석 이미지 128](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/128.png)
 
    
 
    - <b><code>"kernel32.dll"</code></b> 문자열을 찾으면, 이를 <b><code>0x00403010</code></b><b>의 </b><b><code>"kerne132.dll"</code></b>(숫자 <code>1</code>로 바뀐 문자열)로 <b>메모리 상에서 직접 덮어써서 변조한다.</b>
 
-   ![분석 이미지 129]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/129.png' | relative_url }})
+   ![분석 이미지 129](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/129.png)
 
    - 이후 <code>UnmapViewOfFile</code>과 <code>CloseHandle</code>로 핸들을 정리하고 복귀한다.
 
-![분석 이미지 130]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/130.png' | relative_url }})
+![분석 이미지 130](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/130.png)
 
 
 
@@ -2011,11 +2011,11 @@ PeViewer로 SECTION.rdat의 Import Directory Table을 전과 비교해본다.
 
 kernel32.dll이 kerne132.dll로 변조된 것을 확인할 수 있다.
 
-![분석 이미지 131]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/131.png' | relative_url }})
+![분석 이미지 131](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/131.png)
 
 ---
 
-![분석 이미지 132]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/132.png' | relative_url }})
+![분석 이미지 132](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/132.png)
 
 # 5. 확인된 행위 흐름 및 분석 결과
 
@@ -2179,7 +2179,7 @@ Exeinfo PE를 이용하여 Lab01-01.dll의 분석본의 실행 파일 형식, �
 
 
 
-![분석 이미지 133]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/133.png' | relative_url }})
+![분석 이미지 133](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/133.png)
 
 <table header-row="true">
 <tr>
@@ -2220,7 +2220,7 @@ x86 Manifest
 
 ### 7.1.2. PEview — PE Signature
 
-![분석 이미지 134]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/134.png' | relative_url }})
+![분석 이미지 134](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/134.png)
 
 | 분석 항목 | 확인 결과 |
 | --- | --- |
@@ -2238,7 +2238,7 @@ PEview에서 다음 경로로 이동한다.
 
 Lab01-01.dll → IMAGE\_NT\_HEADERS → IMAGE\_FILE\_HEADER
 
-![분석 이미지 135]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/135.png' | relative_url }})
+![분석 이미지 135](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/135.png)
 
 
 
@@ -2260,7 +2260,7 @@ Lab01-01.dll → IMAGE\_NT\_HEADERS → IMAGE\_FILE\_HEADER
 
 DLL의 섹션은 코드, 읽기 전용 데이터, 초기화 데이터 및 재배치 정보를 구분하는 단서다. 다음 항목을 PEview에서 확인해 기록한다.
 
-![분석 이미지 136]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/136.png' | relative_url }})
+![분석 이미지 136](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/136.png)
 
 
 
@@ -2285,7 +2285,7 @@ IMAGE\_SECTION\_HEADER.text
 
 IMAGE\_SECTION\_HEADER.rdata
 
-![분석 이미지 137]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/137.png' | relative_url }})
+![분석 이미지 137](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/137.png)
 
 
 
@@ -2308,13 +2308,13 @@ IMAGE\_SECTION\_HEADER.rdata
 
 Lab01-01.exe 실행 후 Lab01-01.dll의 IMAGE\_EXPORT\_DIRECTORY의 Name RVA를 확인해보면 kerne132.dll이로 변조된것을 확인할 수 있다.
 
-![분석 이미지 138]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/138.png' | relative_url }})
+![분석 이미지 138](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/138.png)
 
 
 
 Section .data를 확인해보면, exec, sleep과 같은 함수와 192.168.2.181 과 같은 ip로 추정되는 문자열들이 보인다.
 
-![분석 이미지 139]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/139.png' | relative_url }})
+![분석 이미지 139](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/139.png)
 
 
 
@@ -2324,9 +2324,9 @@ Section .data를 확인해보면, exec, sleep과 같은 함수와 192.168.2.181 
 
 문자열은 DLL의 목적을 추정하는 단서다.
 
-![분석 이미지 140]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/140.png' | relative_url }})
+![분석 이미지 140](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/140.png)
 
-![분석 이미지 141]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/141.png' | relative_url }})
+![분석 이미지 141](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/141.png)
 
 | 문자열 | 의미에 대한 가설 | 추가 검증 |
 | --- | --- | --- |
@@ -2340,7 +2340,7 @@ Section .data를 확인해보면, exec, sleep과 같은 함수와 192.168.2.181 
 
 바이러스 토탈 사이트에 lab01-01.dll을 업로드하여 기초 정적 분석 내용을 검토한다.
 
-![분석 이미지 142]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/142.png' | relative_url }})
+![분석 이미지 142](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/142.png)
 
 <br />PEstudio를 활용하여 기초 정적분석 내용을 검토한다.
 
@@ -2348,7 +2348,7 @@ Section .data를 확인해보면, exec, sleep과 같은 함수와 192.168.2.181 
 
 - DLL 정보
 
-![분석 이미지 143]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/143.png' | relative_url }})
+![분석 이미지 143](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/143.png)
 
 
 
@@ -2356,13 +2356,13 @@ Section .data를 확인해보면, exec, sleep과 같은 함수와 192.168.2.181 
 
 함수 정보
 
-![분석 이미지 144]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/144.png' | relative_url }})
+![분석 이미지 144](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/144.png)
 
 
 
 문자열 정보
 
-![분석 이미지 145]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/145.png' | relative_url }})
+![분석 이미지 145](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/145.png)
 
 
 
@@ -2372,7 +2372,7 @@ Section .data를 확인해보면, exec, sleep과 같은 함수와 192.168.2.181 
 
 ### 7.2.1. Dependency Walker — KERNEL32.dll
 
-![분석 이미지 146]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/146.png' | relative_url }})
+![분석 이미지 146](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/146.png)
 
 DLL의 Import Table에서 <code>KERNEL32.dll</code> 항목을 확인한다. 현재 확보된 분석 자료에서 주목할 API는 다음과 같다.
 
@@ -2555,7 +2555,7 @@ Winsock 라이브러리 종료
 
 PEview를 이용하여 OPTIONAL\_HEADER에 DLL Characteristics의 210E의 값에 대한<br />파일에서 주소값 000000F6을 확인한다.
 
-![분석 이미지 147]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/147.png' | relative_url }})
+![분석 이미지 147](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/147.png)
 
 
 
@@ -2563,13 +2563,13 @@ PEview를 이용하여 OPTIONAL\_HEADER에 DLL Characteristics의 210E의 값에
 
 HXD를 활용하여 000000F6 의 주소 210E를 010E로 변경하고 저장한다
 
-![분석 이미지 148]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/148.png' | relative_url }})
+![분석 이미지 148](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/148.png)
 
 
 
 Lab01-01.dll의 확장자 뒤에 .exe를 붙여 변경한다
 
-![분석 이미지 149]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/149.png' | relative_url }})
+![분석 이미지 149](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/149.png)
 
 ## 7.3. 고급 정적 분석 — IDA
 
@@ -2577,9 +2577,9 @@ Lab01-01.dll의 확장자 뒤에 .exe를 붙여 변경한다
 
 우측의 DLLMain함수의 주소를 확인하고 더블클릭하여 이동한다.
 
-![분석 이미지 150]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/150.png' | relative_url }})
+![분석 이미지 150](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/150.png)
 
-![분석 이미지 151]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/151.png' | relative_url }})
+![분석 이미지 151](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/151.png)
 
 
 
@@ -2628,7 +2628,7 @@ BOOL WINAPI DllMain(
 
 
 
-![분석 이미지 152]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/152.png' | relative_url }})
+![분석 이미지 152](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/152.png)
 
 
 
@@ -2636,7 +2636,7 @@ BOOL WINAPI DllMain(
 
 - 소켓 통신 관련 동작
 
-![분석 이미지 153]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/153.png' | relative_url }})
+![분석 이미지 153](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/153.png)
 
 
 
@@ -2736,7 +2736,7 @@ connect(esi, &name, 10h)
 </tr>
 </table>
 
-![분석 이미지 154]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/154.png' | relative_url }})
+![분석 이미지 154](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/154.png)
 
 
 
@@ -2800,7 +2800,7 @@ shutdown(esi, 1)
 </tr>
 </table>
 
-![분석 이미지 155]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/155.png' | relative_url }})
+![분석 이미지 155](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/155.png)
 
 hello 문자에 대한 응답으로 sleep 문자 데이터를 수신하면 0x6000(393216)ms 동안 대기하고 10001E9 주소로 점프한다
 
@@ -2808,7 +2808,7 @@ hello 문자에 대한 응답으로 sleep 문자 데이터를 수신하면 0x600
 
 hello 문자에 대한 응답으로 exec 문자 데이터를 받으면 CreateProcessA 함수를 실행한다.
 
-![분석 이미지 156]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/156.png' | relative_url }})
+![분석 이미지 156](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/156.png)
 
 ### 함수 호출 흐름 정리
 
@@ -2853,7 +2853,7 @@ DLL Entry Point
 
 wireshark 캡쳐 시작
 
-![분석 이미지 157]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/157.png' | relative_url }})
+![분석 이미지 157](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/157.png)
 
 
 
@@ -2865,48 +2865,48 @@ wireshark 캡쳐 시작
 - '10001028' 주소의 'JNZ 100011E8' 명령을 'JMP 10001074'로 변경하고 분석을 시작한다.
 - '10001028' 주소에서 'F8'을 실행해 '10001074' 주소로 점프시킨다.
 
-![분석 이미지 158]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/158.png' | relative_url }})
+![분석 이미지 158](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/158.png)
 
 
 
 10001028 주소에서 100010174로 점프시킨다.
 
-![분석 이미지 159]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/159.png' | relative_url }})
+![분석 이미지 159](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/159.png)
 
 
 
 10001017E 주소에서 WSAStartup 함수를 통해 소켓 통신을 준비한다. F8을 실행한다
 
-![분석 이미지 160]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/160.png' | relative_url }})
+![분석 이미지 160](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/160.png)
 
 
 
 레지스터 창에서 반환값을 eax에서 확인한다. WSAStartup은 성공하면 0을 반환한다.
 
-![분석 이미지 161]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/161.png' | relative_url }})
+![분석 이미지 161](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/161.png)
 
 
 
 1000109E 주소에서 socket 함수를 통해 TCP/IP 소켓을 생성한다.
 
-![분석 이미지 162]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/162.png' | relative_url }})
+![분석 이미지 162](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/162.png)
 
 
 
 10001092 주소에서 소켓을 호출하기 전에 스택에 푸쉬된 인자값들을 확인한다.
 
-![분석 이미지 163]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/163.png' | relative_url }})
+![분석 이미지 163](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/163.png)
 
 
 
-![분석 이미지 164]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/164.png' | relative_url }})
+![분석 이미지 164](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/164.png)
 
 - 메모리 덤프 창에서 'Ctrl+G'로 '10026028'로 이동하면 ASCII '192.168.2.181'과 널 종료 바이트('00')를 확인한다.
 - '100010A8' 주소에서 'MOV WORD PTR SS:\[ESP+18\], 2'로 'sockaddr\_in.sin\_family'를 'AF\_INET(2)'로 설정한다.
 
 
 
-![분석 이미지 165]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/165.png' | relative_url }})
+![분석 이미지 165](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/165.png)
 
 - '100010AF' 주소에서 'inet\_addr'를 호출해 IPv4 문자열을 네트워크 바이트 순서(빅엔디안 32비트)로 변환한다.
 
@@ -2916,23 +2916,23 @@ wireshark 캡쳐 시작
 
 100010AF 주소에서 f8을 실행하기 전에 스택에 push 된 인자를 확인한후 inet\_addr 함수를 호출한다.
 
-![분석 이미지 166]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/166.png' | relative_url }})
+![분석 이미지 166](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/166.png)
 
 
 
 레지스터의 eax에서 반환된 값 0xB502A8C0 을 확인한다.
 
-![분석 이미지 167]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/167.png' | relative_url }})
+![분석 이미지 167](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/167.png)
 
 
 
 100010BB 주소에서 ntohs 함수를 활용하여 호트 번호 0x50(80)을 네트워트 바이트 순서로 변경한다. 0x0050 → 0x 5000
 
-![분석 이미지 168]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/168.png' | relative_url }})
+![분석 이미지 168](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/168.png)
 
 
 
-![분석 이미지 169]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/169.png' | relative_url }})
+![분석 이미지 169](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/169.png)
 
 
 
@@ -2940,53 +2940,53 @@ wireshark 캡쳐 시작
 
 레지스터 창에서 반환된 값을 EAX에서 확인한다.
 
-![분석 이미지 170]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/170.png' | relative_url }})
+![분석 이미지 170](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/170.png)
 
 
 
 1000010CE 주소에서 connect 함수를 호출하여 192.168.2.181:80으로 tcp 연결을 시도한다.
 
-![분석 이미지 171]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/171.png' | relative_url }})
+![분석 이미지 171](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/171.png)
 
 
 
 connect 함수를 호출하기 전에  스택에 push된 connect 함수값의 인자값들을 확인하고 f8을 실행한다.
 
-![분석 이미지 172]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/172.png' | relative_url }})
+![분석 이미지 172](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/172.png)
 
 
 
 connect 함수는 오류가 없으면 0을 반환한다.
 
-![분석 이미지 173]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/173.png' | relative_url }})
+![분석 이미지 173](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/173.png)
 
 
 
 wireshark에서 3-way handshaking 동작을 확인한다.
 
-![분석 이미지 174]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/174.png' | relative_url }})
+![분석 이미지 174](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/174.png)
 
 
 
 10001101 주소에서 send함수를 통해 hello 문자열을 전송한다.
 
-![분석 이미지 175]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/175.png' | relative_url }})
+![분석 이미지 175](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/175.png)
 
 
 
 메모리 덤프에서 10026020 주소에서 hello 문자열을 확인할 수 있다.
 
-![분석 이미지 176]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/176.png' | relative_url }})
+![분석 이미지 176](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/176.png)
 
 
 
 send 함수를 호출하기 전에 send함수의 인자값들을 확인하고 실행한다.
 
-![분석 이미지 177]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/177.png' | relative_url }})
+![분석 이미지 177](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/177.png)
 
 
 
-![분석 이미지 178]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/178.png' | relative_url }})
+![분석 이미지 178](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/178.png)
 
 send 함수의 리턴값은 전송한 문자 바이트 크기이다.
 
@@ -2994,7 +2994,7 @@ send 함수의 리턴값은 전송한 문자 바이트 크기이다.
 
 wireshark에서 tcp follow streams에서 hello 문자열 확인
 
-![분석 이미지 179]({{ '/assets/images/posts/2026-12-20-dll-injector-pe-analysis/179.png' | relative_url }})
+![분석 이미지 179](/assets/images/posts/2026-12-20-dll-injector-pe-analysis/179.png)
 
 실습 중에는 임의의 명령을 실행하지 않는다. 명령행 문자열과 분기 조건을 확인하는 데 집중하고, 실제 프로세스 생성은 격리된 환경에서 안전한 테스트 프로그램을 이용해 별도로 검증한다.
 
