@@ -25,7 +25,7 @@ categories: [cyber-security, OS]
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/42faa16a5aa481dfa416f80ff62c381a)
+![LENA Level 10–11 이미지 01](/assets/images/posts/lena-reversing-level-10-11/01.png)
 
 
 그림1. level11 exe 파일 
@@ -53,7 +53,7 @@ ep section은 .text 영역이고 아래 executable 항목을 보면 Microsoft Vi
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/42faa16a5aa481dfa416f80ff62c381a)
+![LENA Level 10–11 이미지 02](/assets/images/posts/lena-reversing-level-10-11/02.png)
 
 
 그림2. Exeinfo PE파일로 파일정보 분석
@@ -67,7 +67,7 @@ ep section은 .text 영역이고 아래 executable 항목을 보면 Microsoft Vi
 실행파일을 실행해보면 설치 파일이다. 경로를 지정후 설치
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/42faa16a5aa481dfa416f80ff62c381a)
+![LENA Level 10–11 이미지 03](/assets/images/posts/lena-reversing-level-10-11/03.png)
 
 
 그림3. 프로그램 실행 
@@ -77,7 +77,7 @@ ep section은 .text 영역이고 아래 executable 항목을 보면 Microsoft Vi
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/42faa16a5aa481dfa416f80ff62c381a)
+![LENA Level 10–11 이미지 04](/assets/images/posts/lena-reversing-level-10-11/04.png)
 
 
 그림4. 프로그램 설치 후 실행 
@@ -89,7 +89,7 @@ ep section은 .text 영역이고 아래 executable 항목을 보면 Microsoft Vi
 register 버튼을 클릭하면 password 입력을 받고, 아무 키나 입력해본다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/42faa16a5aa481dfa416f80ff62c381a)
+![LENA Level 10–11 이미지 05](/assets/images/posts/lena-reversing-level-10-11/05.png)
 
 
 
@@ -99,14 +99,14 @@ register 버튼을 클릭하면 password 입력을 받고, 아무 키나 입력�
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/42faa16a5aa481dfa416f80ff62c381a)
+![LENA Level 10–11 이미지 06](/assets/images/posts/lena-reversing-level-10-11/06.png)
 
 
 
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/42faa16a5aa481dfa416f80ff62c381a)
+![LENA Level 10–11 이미지 07](/assets/images/posts/lena-reversing-level-10-11/07.png)
 
 
 해당주소를 더블클릭해서 브레이크 포인트를 걸고 주변부 코드를 확인한다.
