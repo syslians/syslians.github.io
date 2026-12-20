@@ -28,11 +28,11 @@ categories: [cyber-security, OS]
 5. 임의의 이름과 키를 입력한 후 Register를 클릭한다. 강의에서는 정수 변환 오류 메시지인 “is not a valid integer value”가 관찰된다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa48110b754e88e8d06dcae)
+![LENA Level 15 이미지 01](/assets/images/posts/lena-reversing-level-15/01.png)
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa48110b754e88e8d06dcae)
+![LENA Level 15 이미지 02](/assets/images/posts/lena-reversing-level-15/02.png)
 
 
 \[그림 1\] Help → About 화면 및 등록 입력창 
@@ -43,7 +43,7 @@ categories: [cyber-security, OS]
 OllyDbg CPU 창의 Search for → All referenced text strings에서 Search for text를 사용해 Enter a 를 검색한다. 문자열 주소가 아니라 해당 문자열을 참조하는 실행 명령어의 주소를 구분한다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa48110b754e88e8d06dcae)
+![LENA Level 15 이미지 03](/assets/images/posts/lena-reversing-level-15/03.png)
 
 
 \[그림 2. Search for → All referenced text strings → Enter a\]
@@ -57,7 +57,7 @@ OllyDbg CPU 창의 Search for → All referenced text strings에서 Search for t
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa48110b754e88e8d06dcae)
+![LENA Level 15 이미지 04](/assets/images/posts/lena-reversing-level-15/04.png)
 
 
 \[그림3. 미입력 후 Register 클릭\]
@@ -66,7 +66,7 @@ OllyDbg CPU 창의 Search for → All referenced text strings에서 Search for t
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa48110b754e88e8d06dcae)
+![LENA Level 15 이미지 05](/assets/images/posts/lena-reversing-level-15/05.png)
 
 
 \[그림4. Register클릭 후 004A52CA로 제어 흐름 이동\]
@@ -77,7 +77,7 @@ OllyDbg CPU 창의 Search for → All referenced text strings에서 Search for t
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa48110b754e88e8d06dcae)
+![LENA Level 15 이미지 06](/assets/images/posts/lena-reversing-level-15/06.png)
 
 
 \[그림 5. CALL Tesksched.004391F8을 실행하여 메시지 박스 팝업\]
@@ -103,11 +103,11 @@ Ctrl+F2로 재시작하고 F9로 실행한 후 Help → About → Use Reg Key에
 \[그림 6. Fir\]
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa48110b754e88e8d06dcae)
+![LENA Level 15 이미지 07](/assets/images/posts/lena-reversing-level-15/07.png)
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa48110b754e88e8d06dcae)
+![LENA Level 15 이미지 08](/assets/images/posts/lena-reversing-level-15/08.png)
 
 
 | 주소 | 관찰 내용 |
