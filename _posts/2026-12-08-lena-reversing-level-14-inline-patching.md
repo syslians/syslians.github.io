@@ -53,7 +53,7 @@ OllyDbg에서 대상 EXE를 열고 F9로 실행한다. 등록 입력 창에서 �
 기록할 항목: 입력값, 표시된 메시지, 창의 제목, 발생 시점, 모듈명, 재현 여부.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 01](/assets/images/posts/lena-reversing-level-14/01.png)
 
 
 
@@ -72,7 +72,7 @@ continue 클릭
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 02](/assets/images/posts/lena-reversing-level-14/02.png)
 
 
 
@@ -88,7 +88,7 @@ Buy 클릭
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 03](/assets/images/posts/lena-reversing-level-14/03.png)
 
 
 
@@ -101,7 +101,7 @@ Enter Reg Code
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 04](/assets/images/posts/lena-reversing-level-14/04.png)
 
 
  
@@ -114,7 +114,7 @@ RegCode에서 아무것도 입력하지 않고 OK 눌렀을때 박스 문자열�
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 05](/assets/images/posts/lena-reversing-level-14/05.png)
 
 
 
@@ -124,7 +124,7 @@ Name만 입력하고 OK 클릭했을때 메세지 박스 문자열 확인
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 06](/assets/images/posts/lena-reversing-level-14/06.png)
 
 
 
@@ -134,7 +134,7 @@ Name과 Serial 7자리 입력하고 Ok 클릭시 실행되는 메시지 박스 �
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 07](/assets/images/posts/lena-reversing-level-14/07.png)
 
 
 
@@ -144,7 +144,7 @@ Name과 Serial 8자리 입력후 OK 클릭시 실행되는 메시지 박스 문�
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 08](/assets/images/posts/lena-reversing-level-14/08.png)
 
 
 
@@ -154,7 +154,7 @@ Name, Serial 8자리, Unlock Code를 입력하고 OK를 클릭했을때 실행�
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 09](/assets/images/posts/lena-reversing-level-14/09.png)
 
 
 
@@ -173,7 +173,7 @@ Exit은 메인 프로세스를 term하고 종료한다.
 크게 타이머 API를 출발점으로 하는 방식과 문자열 출력 이벤트를 기점으로 역추적하는 방식이 있다. 이번글에서는 프로그램 실행후 메시지박스에서 출력되는 문자열을 기반으로 역추적하는 방식으로 진행해보겠다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 10](/assets/images/posts/lena-reversing-level-14/10.png)
 
 
 Please Enter your name문자열이 있는 00522375, please check Serial Number 문자열이 있는 00522390 주소에 브레이크 포인트를 건다.
@@ -184,7 +184,7 @@ Please Enter your name문자열이 있는 00522375, please check Serial Number �
 그리고 Name과 Serial을 입력했을때 출력되는 메시지 박스의 문자열 The registration code seems to be not valid 문자열이 있는 004DC1B1 주소에 브레이크 포인트 설정
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 11](/assets/images/posts/lena-reversing-level-14/11.png)
 
 
 
@@ -193,7 +193,7 @@ Please Enter your name문자열이 있는 00522375, please check Serial Number �
 Ctrl + F2 로 재시작하고 Enter reg.code클릭
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 12](/assets/images/posts/lena-reversing-level-14/12.png)
 
 
 
@@ -202,7 +202,7 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 004DC1B1로 제어 흐름 이동
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 13](/assets/images/posts/lena-reversing-level-14/13.png)
 
 
 
@@ -211,7 +211,7 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 해당 주소의 위로 올리면 004DC19D 주소에서 CMP EAX, 3 을 실행한다. 만약 EAX 값이 3이면 비교 결과값이 zf=0이므로 jnz는 점프하지 않고 다음 명령어를 실행한다. 아래로 계속 실행하고 The registration code seems to be not valid 문자열을 출력하는 메시지 박스가 실행된다. 현재 상황이다
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 14](/assets/images/posts/lena-reversing-level-14/14.png)
 
 
 
@@ -220,7 +220,7 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 004DC19D 주소에 브레이크포인트를 걸고 프로그램을 재시작후 Reg code에 값을 입력하고 ok를 누른다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 15](/assets/images/posts/lena-reversing-level-14/15.png)
 
 
 
@@ -229,7 +229,7 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 004DC19D 주소로 이동되었다면 레지스터 창에서 EAX값이 3인지 확인한다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 16](/assets/images/posts/lena-reversing-level-14/16.png)
 
 
 
@@ -239,14 +239,14 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 17](/assets/images/posts/lena-reversing-level-14/17.png)
 
 
 
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 18](/assets/images/posts/lena-reversing-level-14/18.png)
 
 
 
@@ -255,7 +255,7 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 그리고 아래 004DC1DE를 보면 004DC277로 무조건 점프한다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 19](/assets/images/posts/lena-reversing-level-14/19.png)
 
 
 
@@ -270,7 +270,7 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 20](/assets/images/posts/lena-reversing-level-14/20.png)
 
 
 
@@ -279,14 +279,14 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 그리고 004DC1FB에서 004DC277로 무조건 SHORT 점프해서 MOV ECI,ECX를 실행하고 DVDMenus. 005A5CF를 호출한고 이후 레지스터 값들을 모두  POP 하고 스택 프레임을 해제한다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 21](/assets/images/posts/lena-reversing-level-14/21.png)
 
 
 
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 22](/assets/images/posts/lena-reversing-level-14/22.png)
 
 
 
@@ -300,7 +300,7 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 그리고 004DC1E3 주소에서 밑으로 내리다보면 004DC1FD 주소에서 CMP EAX,6 을 실행ㅇ한다. 마찬가지로 EAX 결과값이 6이면 zf=0이므로 JNZ에서 점프되지 않고 다음 명령들을 실행한다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 23](/assets/images/posts/lena-reversing-level-14/23.png)
 
 
 
@@ -309,7 +309,7 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 그 아래의 004dC207에서 user32 라이브러리에서 KillTimer를 호출한다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 24](/assets/images/posts/lena-reversing-level-14/24.png)
 
 
 
@@ -323,7 +323,7 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 그리고 004DC20F에서 CMP EAX,0A를 수행하한다. 0A 이면 zf=0 이 되고 jnz에 의해  다음 명령어들을 실행하고 그 아래 004DC219 주소에서 user32 라이브러리에서 killTimer를 호출한다. 아래로직들이 차례대로 실행된다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 25](/assets/images/posts/lena-reversing-level-14/25.png)
 
 
 
@@ -345,7 +345,7 @@ Ctrl + F2 로 재시작하고 Enter reg.code클릭
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+> 원본 SVG 이미지 26번은 파일 변환 확인 후 이관 예정
 
 
 
@@ -406,7 +406,7 @@ if (objA = NULL) {
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 27](/assets/images/posts/lena-reversing-level-14/27.png)
 
 
 
@@ -467,7 +467,7 @@ ESP + 8 호출자의 스택
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+> 원본 SVG 이미지 28번은 파일 변환 확인 후 이관 예정
 
 
 
@@ -594,14 +594,14 @@ void OnTimer(Window *self, unsigned int timerId)
 004DC04C 주소에서 마우스를 위로 올리면 004DC04C 주소에서 점프된것을 확인할 수 있다. jump from 004DC04C를 마우스 우클릭하고 Go to JNZ 004DC04C를 클릭하여 이동한다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 29](/assets/images/posts/lena-reversing-level-14/29.png)
 
 
 
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 30](/assets/images/posts/lena-reversing-level-14/30.png)
 
 
 
@@ -616,7 +616,7 @@ void OnTimer(Window *self, unsigned int timerId)
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 31](/assets/images/posts/lena-reversing-level-14/31.png)
 
 
 
@@ -626,7 +626,7 @@ void OnTimer(Window *self, unsigned int timerId)
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 32](/assets/images/posts/lena-reversing-level-14/32.png)
 
 
 
@@ -636,14 +636,14 @@ void OnTimer(Window *self, unsigned int timerId)
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 33](/assets/images/posts/lena-reversing-level-14/33.png)
 
 
 
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 34](/assets/images/posts/lena-reversing-level-14/34.png)
 
 
 004DBD9E 주소에서 MOV 명령으로 \[EBP + 8\] 스택에 저장된 값을 EAX에 저장한다. 004DBDA4 주소에서 CMP EAX,1 명령을 수행하고 EAX값이 3이라면 즉 같다면 004DBDA9 주소의 JNZ 명령에 의해 004DBDFE 주소로 점프된다.
@@ -657,7 +657,7 @@ void OnTimer(Window *self, unsigned int timerId)
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 35](/assets/images/posts/lena-reversing-level-14/35.png)
 
 
 
@@ -666,7 +666,7 @@ void OnTimer(Window *self, unsigned int timerId)
 F9를 한번더 실행하면 EBP + 8의 값이 2로 바뀐것을 확인한다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 36](/assets/images/posts/lena-reversing-level-14/36.png)
 
 
 
@@ -676,7 +676,7 @@ F9를 한번더 실행하고 EAX로 값이 복사되었는지 확인한다.
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 37](/assets/images/posts/lena-reversing-level-14/37.png)
 
 
 
@@ -685,7 +685,7 @@ F9를 한번더 실행하고 EAX로 값이 복사되었는지 확인한다.
 프로그램이 실행되었다면 Enter reg code를 클릭한다
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 38](/assets/images/posts/lena-reversing-level-14/38.png)
 
 
 
@@ -699,7 +699,7 @@ Name, serial 8자리, Unlock code를 입력후 Ok를 클릭한다
 004DBD9E 주소에서 EBP + 9이 3인지 확인
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 39](/assets/images/posts/lena-reversing-level-14/39.png)
 
 
 
@@ -709,7 +709,7 @@ Name, serial 8자리, Unlock code를 입력후 Ok를 클릭한다
 
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 40](/assets/images/posts/lena-reversing-level-14/40.png)
 
 
 
@@ -718,7 +718,7 @@ Name, serial 8자리, Unlock code를 입력후 Ok를 클릭한다
 004DC19D에서 CMP EAX,3 을 실행한다. 현재 EAX의 값이 3이므로 비교결과는 0이 되고, zf =1 이 된다. 따라서 분기하지 않고 004DC1A2 가 실행된다.
 
 
-> 첨부 이미지: [Notion 원본 페이지에서 확인](https://app.notion.com/p/430aa16a5aa481aeb523c74b39669f82)
+![LENA Level 14 이미지 41](/assets/images/posts/lena-reversing-level-14/41.png)
 
 
 
