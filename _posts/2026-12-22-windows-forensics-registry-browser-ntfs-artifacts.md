@@ -217,7 +217,7 @@ HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion
 | 분석 대상 | 위치 |
 | --- | --- |
 | USB 저장장치 식별 정보 | HKLM\\SYSTEM\\ControlSet001\\Enum\\USBSTOR |
-| 장치 설치 기록 | C:\\Windows\\inf\\[setupapi.dev](http://setupapi.dev).log |
+| 장치 설치 기록 | C:\\Windows\\inf\\`setupapi.dev`.log |
 | 장치 클래스 | HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceClasses |
 | 마운트된 볼륨 정보 | HKLM\\SYSTEM\\MountedDevices |
 | 원격 데스크톱 접속 대상 관련 정보 | HKU\<SID>\\Software\\Microsoft\\Terminal Server Client\\Default |
@@ -310,8 +310,8 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{F4E57C4B-203
 
 | 구분 | 자료에 기재된 위치 |
 | --- | --- |
-| IE 9 이하 Cache | AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\[Content.IE](http://Content.IE)5\\ |
-| IE 9 이하 History | AppData\\Local\\Microsoft\\Windows\\[History.IE](http://History.IE)5\\ |
+| IE 9 이하 Cache | AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\`Content.IE`5\\ |
+| IE 9 이하 History | AppData\\Local\\Microsoft\\Windows\\`History.IE`5\\ |
 | IE 9 이하 Cookie | AppData\\Roaming\\Microsoft\\Windows\\Cookies\\ |
 | IE 9 이하 Download | AppData\\Roaming\\Microsoft\\Windows\\IEDownloadHistory\\ |
 | IE 10 이상 | AppData\\Local\\Microsoft\\Windows\\WebCache\\WebCacheV\*.dat |
