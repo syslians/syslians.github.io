@@ -171,13 +171,13 @@ r3nd3zv0us : 파일 이름
   ![실습 화면 03](/assets/images/posts/2026-12-22-defcon-round1-5-irc-network-forensics/03.png)
 - Filter: tcp.port == 1024
 - 6794 패켓 선택 -> 마우스 우클릭 -> 'Follow TCP Stream' 클릭 ->
--> Entire conversation -> '172.29.1.50:1024 -> 172.29.1.55:1024 (819200 bytes)' 선택 -> Save As -> '[round2.tc](http://round2.tc/)' 이름으로 저장
+-> Entire conversation -> '172.29.1.50:1024 -> 172.29.1.55:1024 (819200 bytes)' 선택 -> Save As -> `round2.tc` 이름으로 저장
 
 \[참고\] Truecrypt 파일 확인 방법
 
-- [http://www.cyber-forensics.ch/how-to-find-truecrypt-containers](http://www.cyber-forensics.ch/how-to-find-truecrypt-containers)
+- `http://www.cyber-forensics.ch/how-to-find-truecrypt-containers`
 - 확인 방법 : Truecrypt 파일은 시그니처가 없으며, HxD로 512바이트 배수로 되어있는지 확인
-- HxD -> Extra -> Open disk image -> '[round2.tc](http://round2.tc/)' 선택 -> 512 (Hard disks/Floppy disks) 선택 -> 512byte 단위 섹터 확인
+- HxD -> Extra -> Open disk image -> `round2.tc` 선택 -> 512 (Hard disks/Floppy disks) 선택 -> 512byte 단위 섹터 확인
 
 ![실습 화면 04](/assets/images/posts/2026-12-22-defcon-round1-5-irc-network-forensics/04.png)
 
@@ -187,10 +187,10 @@ r3nd3zv0us : 파일 이름
 
 ![실습 화면 06](/assets/images/posts/2026-12-22-defcon-round1-5-irc-network-forensics/06.png)
 
-1. '[round2.tc](http://round2.tc/)' 파일을 TrueCrypt로 오픈한다.
+1. `round2.tc` 파일을 TrueCrypt로 오픈한다.
 
 - TrueCrypt를 설치하고 실행한다.
-- K: 볼륨 선택 -> 'Select File' 버튼 클릭 -> '[round2.tc](http://round2.tc/)' 지정
+- K: 볼륨 선택 -> 'Select File' 버튼 클릭 -> `round2.tc` 지정
 
 ![실습 화면 07](/assets/images/posts/2026-12-22-defcon-round1-5-irc-network-forensics/07.png)
 
