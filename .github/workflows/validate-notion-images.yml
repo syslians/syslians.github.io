@@ -30,6 +30,7 @@ jobs:
         run: |
           python scripts/validate_post_images.py --post _posts/2026-11-06-sql-injection-stored-user-agent.md
           python scripts/validate_post_images.py --post _posts/2026-12-20-dll-injector-pe-analysis.md
+          python scripts/validate_post_images.py --post _posts/2026-12-23-skype-forensics-secret-file-analysis.md
 
   deployed-render:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
@@ -46,6 +47,10 @@ jobs:
           python scripts/validate_post_images.py \
             --post _posts/2026-11-06-sql-injection-stored-user-agent.md \
             --live-url https://syslians.github.io/2026/11/06/sql-injection-stored-user-agent.html \
+            --attempts 15
+          python scripts/validate_post_images.py \
+            --post _posts/2026-12-23-skype-forensics-secret-file-analysis.md \
+            --live-url https://syslians.github.io/2026/12/23/skype-forensics-secret-file-analysis.html \
             --attempts 15
           python scripts/validate_post_images.py \
             --post _posts/2026-12-20-dll-injector-pe-analysis.md \
