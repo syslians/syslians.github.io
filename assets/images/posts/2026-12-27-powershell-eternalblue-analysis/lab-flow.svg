@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#38bdf8"/></marker><marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#f59e0b"/></marker></defs>
+<rect width="1440" height="900" rx="28" fill="#0b1220"/>
+<text x="64" y="72" fill="#f8fafc" font-family="Arial,sans-serif" font-size="36" font-weight="700">Windows 7 악성코드 실습 흐름 분석</text>
+<text x="64" y="112" fill="#94a3b8" font-family="Arial,sans-serif" font-size="18">관찰된 PowerShell 실행·지속성·Reverse TCP와 별도 MS17-010 실습 경로</text>
+<rect x="55" y="150" width="1330" height="260" rx="20" fill="#111c2f" stroke="#334155"/>
+<text x="85" y="192" fill="#7dd3fc" font-family="Arial,sans-serif" font-size="24" font-weight="700">① 파일 다운로드 및 Run 키 기반 지속성</text>
+<rect x="90" y="230" width="250" height="105" rx="14" fill="#172b45" stroke="#38bdf8"/><text x="215" y="270" text-anchor="middle" fill="#f8fafc" font-size="20" font-family="Arial">배포 서버</text><text x="215" y="302" text-anchor="middle" fill="#cbd5e1" font-size="17" font-family="Arial">192.168.2.182</text>
+<path d="M345 282 H455" stroke="#38bdf8" stroke-width="4" marker-end="url(#a)"/>
+<rect x="465" y="230" width="310" height="105" rx="14" fill="#172b45" stroke="#38bdf8"/><text x="620" y="270" text-anchor="middle" fill="#f8fafc" font-size="20" font-family="Arial">Windows 7</text><text x="620" y="302" text-anchor="middle" fill="#cbd5e1" font-size="17" font-family="Arial">PowerShell-1.bat → updater.exe</text>
+<path d="M780 282 H890" stroke="#38bdf8" stroke-width="4" marker-end="url(#a)"/>
+<rect x="900" y="230" width="405" height="105" rx="14" fill="#172b45" stroke="#38bdf8"/><text x="1102" y="270" text-anchor="middle" fill="#f8fafc" font-size="20" font-family="Arial">C:\putty.exe 생성 및 실행</text><text x="1102" y="302" text-anchor="middle" fill="#cbd5e1" font-size="17" font-family="Arial">Process Explorer로 프로세스 관찰</text>
+<text x="95" y="380" fill="#cbd5e1" font-family="Arial" font-size="18">PowerShell-2.bat → HKLM\...\Run\Malservice 등록 → 재부팅/로그온 → putty.exe 재등장 확인</text>
+<rect x="55" y="435" width="645" height="260" rx="20" fill="#111c2f" stroke="#334155"/>
+<text x="85" y="478" fill="#7dd3fc" font-family="Arial" font-size="24" font-weight="700">② PowerShell Reverse TCP</text>
+<rect x="90" y="520" width="245" height="115" rx="14" fill="#172b45" stroke="#38bdf8"/><text x="212" y="560" text-anchor="middle" fill="#f8fafc" font-size="20" font-family="Arial">Windows 7</text><text x="212" y="590" text-anchor="middle" fill="#cbd5e1" font-size="16" font-family="Arial">PowerShell + cmd.exe</text>
+<path d="M345 575 H425" stroke="#38bdf8" stroke-width="4" marker-end="url(#a)"/>
+<rect x="435" y="520" width="225" height="115" rx="14" fill="#172b45" stroke="#38bdf8"/><text x="547" y="560" text-anchor="middle" fill="#f8fafc" font-size="20" font-family="Arial">Kali / Metasploit</text><text x="547" y="590" text-anchor="middle" fill="#cbd5e1" font-size="16" font-family="Arial">192.168.2.50:4444</text>
+<text x="95" y="666" fill="#cbd5e1" font-family="Arial" font-size="17">대상에서 리스너로 아웃바운드 TCP 연결이 시작됨</text>
+<rect x="735" y="435" width="650" height="260" rx="20" fill="#111c2f" stroke="#334155"/>
+<text x="765" y="478" fill="#fbbf24" font-family="Arial" font-size="24" font-weight="700">③ EternalBlue / MS17-010 (별도 실습)</text>
+<rect x="770" y="520" width="220" height="115" rx="14" fill="#2a2418" stroke="#f59e0b"/><text x="880" y="560" text-anchor="middle" fill="#f8fafc" font-size="20" font-family="Arial">Kali / Metasploit</text><text x="880" y="590" text-anchor="middle" fill="#cbd5e1" font-size="16" font-family="Arial">취약점 검증·실습</text>
+<path d="M1000 575 H1090" stroke="#f59e0b" stroke-width="4" marker-end="url(#b)"/>
+<rect x="1100" y="520" width="245" height="115" rx="14" fill="#2a2418" stroke="#f59e0b"/><text x="1222" y="560" text-anchor="middle" fill="#f8fafc" font-size="20" font-family="Arial">Windows 7 SMBv1</text><text x="1222" y="590" text-anchor="middle" fill="#cbd5e1" font-size="16" font-family="Arial">MS17-010 / RCE</text>
+<text x="770" y="666" fill="#cbd5e1" font-family="Arial" font-size="17">SMBv1 취약점 악용 경로이며 Reverse TCP와는 다른 개념</text>
+<text x="65" y="770" fill="#f8fafc" font-family="Arial" font-size="19" font-weight="700">핵심 구분</text>
+<text x="65" y="808" fill="#cbd5e1" font-family="Arial" font-size="18">EternalBlue = SMBv1 취약점 / Reverse TCP = 연결 방향·통신 방식 / PowerShell = 스크립트 실행·통신 수단</text>
+<text x="65" y="850" fill="#94a3b8" font-family="Arial" font-size="15">실습 기록의 개념 관계를 요약한 도식. 별도 경로의 결과를 하나의 연속 공격으로 단정하지 않음.</text>
+</svg>
