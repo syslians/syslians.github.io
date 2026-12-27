@@ -12,7 +12,7 @@ tags: [Windows 7, PowerShell, Fileless, Reverse TCP, Poweliks, SysAnalyzer, Regi
 
 분석 대상은 Windows 7이며, Kali Linux를 네트워크 분석 및 리스너 시스템으로 사용한다. SysAnalyzer와 레지스트리 모니터링 도구를 통해 실행 전후의 시스템 변화를 비교하고, HTTP 요청·레지스트리 변경·프로세스 및 네트워크 흔적을 근거로 행위를 정리한다.
 
-> **분석 범위 및 안전성:** 이 글은 격리된 실습 환경에서 관찰한 행위와 증거를 기록한다. 공개 게시물에서는 역방향 셸, 원격 페이로드 실행, Poweliks 지속성 등록에 직접 사용할 수 있는 명령과 스크립트 본문을 재현하지 않는다. 필요한 부분은 동작 설명과 관찰 지표로 대체했다.
+> **분석 범위 및 안전성:** 이 글은 격리된 실습 환경에서 관찰한 행위와 증거를 기록한다. 공개 게시물에서는 역방향 셸, 원격 페이로드 실행, Poweliks 지속성 등록에 직접 사용할 수 있는 명령과 스크립트 본문을 재현하지 않는다. 원본 화면에 포함된 실행 명령과 스크립트 본문은 이미지에서도 비식별·비공개 처리했다. 필요한 부분은 동작 설명과 관찰 지표로 대체했다.
 
 ## 2. 실습 환경
 
@@ -39,7 +39,7 @@ PowerShell-4.bat은 원격 서버의 실행 파일을 요청하고, 응답 파�
 | 저장 위치 | %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\ |
 | 지속성 방식 | Startup 폴더 기반 자동 실행 |
 
-![PowerShell-4 Startup 폴더 분석 화면](/assets/images/posts/2026-12-27-fileless-powershell-analysis/01-startup-folder.png)
+![PowerShell-4 Startup 폴더 분석 화면](/assets/images/posts/2026-12-27-fileless-powershell-analysis/01-download-persistence-redacted.svg)
 
 ### 3.2 확인할 증거
 
@@ -62,7 +62,7 @@ PowerShell-5.bat은 파일 다운로드 행위와 함께 Windows Run 레지스�
 | 값 데이터 | 원본 실습 화면에서 확인한 실제 데이터 기준으로 기록 |
 | 목적 | 사용자 로그온 시 등록된 명령 실행 |
 
-![PowerShell-5 Run 레지스트리 분석 화면](/assets/images/posts/2026-12-27-fileless-powershell-analysis/02-run-registry.png)
+![PowerShell-5 Run 레지스트리 분석 화면](/assets/images/posts/2026-12-27-fileless-powershell-analysis/01-download-persistence-redacted.svg)
 
 ### 4.2 분석 포인트
 
@@ -87,13 +87,13 @@ Reverse TCP는 대상 시스템이 리스너 측으로 먼저 연결을 요청�
 
 Kali 측에서는 실습용 리스너가 연결을 기다리는 상태인지 확인한다. 공개 문서에는 세션을 생성하거나 원격 명령을 실행하는 구체적인 핸들러 설정 및 페이로드 명령은 포함하지 않는다.
 
-![Kali 측 Reverse TCP 리스너 화면](/assets/images/posts/2026-12-27-fileless-powershell-analysis/03-reverse-tcp-listener.png)
+![Kali 측 Reverse TCP 리스너 화면](/assets/images/posts/2026-12-27-fileless-powershell-analysis/02-reverse-tcp-redacted.svg)
 
 ### 5.3 연결 결과 확인
 
 Windows 7에서 샘플 실행 이후 Kali 측에 TCP 연결이 나타나는지 확인한다. 연결이 관찰되면 시각, 출발지·목적지 주소와 포트, 연결을 생성한 프로세스 정보를 함께 기록한다.
 
-![Reverse TCP 연결 관찰 화면](/assets/images/posts/2026-12-27-fileless-powershell-analysis/04-reverse-tcp-session.png)
+![Reverse TCP 연결 관찰 화면](/assets/images/posts/2026-12-27-fileless-powershell-analysis/02-reverse-tcp-redacted.svg)
 
 파일리스라는 표현은 실행 파일이 디스크에 남지 않는다는 의미로 사용되지만, 스크립트 파일 다운로드나 로그·임시 파일까지 전혀 생성되지 않는다는 뜻은 아니다. 실제 분석에서는 디스크 아티팩트와 메모리 내 실행 흔적을 각각 확인해야 한다.
 
@@ -109,7 +109,7 @@ Poweliks는 일반적인 실행 파일 대신 레지스트리에 저장된 데�
 
 SysAnalyzer의 HTTP 로그에서 원격 스크립트 리소스에 대한 요청과 응답을 확인한다. 요청 성공 여부, 응답 크기, 응답 시각, 대상 프로세스를 기록하고, 다운로드한 스크립트의 실제 내용은 격리된 분석 환경에서 별도로 보관한다.
 
-![SysAnalyzer HTTP 로그](/assets/images/posts/2026-12-27-fileless-powershell-analysis/05-poweliks-http-log.png)
+![SysAnalyzer HTTP 로그](/assets/images/posts/2026-12-27-fileless-powershell-analysis/03-poweliks-redacted.svg)
 
 관찰 결과는 원격 리소스 요청과 응답이 발생했다는 네트워크 증거다. 이 기록만으로 응답 스크립트가 모두 실행되었거나 특정 페이로드가 성공했다고 단정해서는 안 된다.
 
@@ -127,9 +127,9 @@ RegMonitor에서 실행 전후 레지스트리 변경 내역을 비교한다. �
 
 샘플을 다시 실행한 뒤 Run 경로에 항목이 등록되었는지 확인하고, 값 이름·형식·데이터 길이·수정 시각을 기록한다. 해당 데이터가 인코딩된 스크립트인지 판단하려면 원본 바이트와 인코딩 방식을 확인해야 한다.
 
-![Run 레지스트리 항목 확인](/assets/images/posts/2026-12-27-fileless-powershell-analysis/07-poweliks-run-entry.png)
+![Run 레지스트리 항목 확인](/assets/images/posts/2026-12-27-fileless-powershell-analysis/03-poweliks-redacted.svg)
 
-![레지스트리에 저장된 스크립트 데이터 확인](/assets/images/posts/2026-12-27-fileless-powershell-analysis/08-poweliks-script-value.png)
+![레지스트리에 저장된 스크립트 데이터 확인](/assets/images/posts/2026-12-27-fileless-powershell-analysis/03-poweliks-redacted.svg)
 
 원문에는 레지스트리 값에서 데이터를 읽어 디코딩한 뒤 스크립트 실행으로 이어지는 형태가 관찰되어 있다. 공개 게시물에서는 해당 실행 로더와 페이로드를 복원할 수 있는 코드는 제외하고, 분석 시 확인해야 할 구조만 정리한다.
 
