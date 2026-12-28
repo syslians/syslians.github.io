@@ -169,6 +169,9 @@ Poweliks 계열 여부 역시 레지스트리 기반 저장 방식만으로 단�
 
 ## 10. 원본 및 참고 자료
 
+원문에서 확인되는 PowerShell 다운로드·Startup 자동 실행, Run 키 등록, Reverse TCP 및 Poweliks 분석 항목을 각 절에 반영했다. 공개 배포본에서는 재현 가능한 다운로드 실행·원격 셸·지속성 등록·스크립트 로더 코드를 마스킹하고, 행위 설명과 관찰 증거는 유지한다.
+
+
 - [원본 Notion 분석 문서](https://app.notion.com/p/443aa16a5aa4816cb000f2ebe80b64df)
 - [MITRE ATT&CK – PowerShell (T1059.001)](https://attack.mitre.org/techniques/T1059/001/)
 - [MITRE ATT&CK – Registry Run Keys / Startup Folder (T1547.001)](https://attack.mitre.org/techniques/T1547/001/)
