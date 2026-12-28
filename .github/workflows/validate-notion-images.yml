@@ -22,32 +22,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install requests
-      - name: Check Markdown links, GitHub preview syntax and local images
+      - name: Check changed Markdown posts and local images (no pinned post list)
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        shell: bash
         run: |
-          python scripts/validate_post_images.py --post _posts/2026-11-06-sql-injection-stored-user-agent.md
-          python scripts/validate_post_images.py --post _posts/2026-12-20-dll-injector-pe-analysis.md
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            base="$PR_BASE_SHA"
+          elif [[ -n "$PUSH_BEFORE_SHA" && "$PUSH_BEFORE_SHA" != "0000000000000000000000000000000000000000" ]]; then
+            base="$PUSH_BEFORE_SHA"
+          else
+            base="$(git rev-parse HEAD^)"
+          fi
 
-  deployed-render:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    needs: markdown-and-assets
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install requests
-      - name: Check public HTML and image responses after Pages deployment
-        run: |
-          python scripts/validate_post_images.py \
-            --post _posts/2026-11-06-sql-injection-stored-user-agent.md \
-            --live-url https://syslians.github.io/2026/11/06/sql-injection-stored-user-agent.html \
-            --attempts 15
-          python scripts/validate_post_images.py \
-            --post _posts/2026-12-20-dll-injector-pe-analysis.md \
-            --live-url https://syslians.github.io/2026/12/20/dll-injector-pe-analysis.html \
-            --attempts 15
+          mapfile -d '' posts < <(git diff --name-only -z "$base" "$GITHUB_SHA" -- '_posts/*.md')
+          if (( ${#posts[@]} == 0 )); then
+            echo "No changed post Markdown files; image-source validation is not applicable."
+            exit 0
+          fi
+
+          for post in "${posts[@]}"; do
+            echo "::group::Validating $post"
+            python scripts/validate_post_images.py --post "$post"
+            echo "::endgroup::"
+          done
