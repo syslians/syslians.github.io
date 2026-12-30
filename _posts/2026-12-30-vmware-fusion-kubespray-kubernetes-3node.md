@@ -838,29 +838,29 @@ NetworkPolicy 테스트는 정책이 적용된 Pod에 대한 Ingress 통제 결�
 
 ## 14. 운영 관점에서 얻은 교훈
 
-### 13.1 가상 디스크 확장과 게스트 파일시스템 확장은 다르다
+### 14.1 가상 디스크 확장과 게스트 파일시스템 확장은 다르다
 
 하이퍼바이저에서 가상 디스크 용량을 늘려도 게스트 OS의 파티션, LVM, 파일시스템이 자동으로 늘어나지 않는다. 각 계층을 순서대로 확장하고 검증해야 한다.
 
-### 13.2 DiskPressure와 etcd quorum 장애를 구분한다
+### 14.2 DiskPressure와 etcd quorum 장애를 구분한다
 
 DiskPressure는 kubelet이 노드의 디스크 자원 부족을 감지한 상태다. etcd quorum 상실은 분산 합의에 필요한 멤버 수가 부족한 상태다. 같은 시점에 연이어 발생할 수 있지만 동일한 장애는 아니다.
 
-### 13.3 Static Pod 디렉터리는 백업 저장소가 아니다
+### 14.3 Static Pod 디렉터리는 백업 저장소가 아니다
 
 /etc/kubernetes/manifests에는 kubelet이 읽어야 하는 실제 정적 Pod 매니페스트만 둔다. 백업 파일, 임시 파일, 이전 버전은 별도 디렉터리에 보관한다.
 
-### 13.4 실행 환경과 Inventory 버전을 고정한다
+### 14.4 실행 환경과 Inventory 버전을 고정한다
 
 Kubespray, Python, Ansible, Kubernetes 버전 조합을 기록하고 배포할 때 동일한 가상환경과 Inventory를 사용한다. 시스템 Ansible과 프로젝트 가상환경의 Ansible을 혼용하지 않는다.
 
-### 13.5 API Server 정상과 클러스터 정상은 다르다
+### 14.5 API Server 정상과 클러스터 정상은 다르다
 
 API Server의 /livez가 200을 반환하더라도 Node Ready, CNI, CoreDNS, Pod 간 통신, Storage, Ingress까지 정상이라는 뜻은 아니다. 계층별 Acceptance Test를 수행해야 한다.
 
-## 14. 구축 진행 상태
+## 15. 구축 진행 상태
 
-2026-12-27까지 확인된 기록을 기준으로 결과를 구분하면 다음과 같다.
+2026-12-30까지 확인된 기록을 기준으로 결과를 구분하면 다음과 같다.
 
 | 항목 | 상태 | 근거 |
 | --- | --- | --- |
@@ -872,13 +872,64 @@ API Server의 /livez가 200을 반환하더라도 Node Ready, CNI, CoreDNS, Pod 
 | 가상 디스크 및 LVM 확장 | 확인 | 60GB disk, 약 57GB root filesystem |
 | API Server Probe 401 | 해결 | 백업 매니페스트 이동 후 /livez HTTP 200 |
 | CNI 설치 | 확인 | Cilium Agent 실행 및 데이터 플레인 테스트 진행 |
-| 전체 3노드 Ready | 후속 확인 기록 | 2026-12-30 노드 상태 점검 캡처 및 Worker 확장 후 확인 절차 기록 |
+| 전체 3노드 Ready | 완료 | 2026-12-30 `kubectl get nodes -o wide`에서 controlplane, worker1, worker2 모두 Ready 확인 |
 | Pod·Service·DNS 통신 | 확인 | 노드 간 Pod 통신, ClusterIP HTTP 응답, Service DNS 조회 테스트 |
-| Hubble 및 NetworkPolicy | 일부 확인 | Hubble UI 접근 준비, NetworkPolicy Ingress 허용·차단 테스트 |
+| Cilium 및 Hubble | 확인 | Cilium Agent·Envoy 3/3, Operator 2/2, Hubble Relay·UI 1/1, `cilium status --wait` 정상(ClusterMesh disabled) |\n| NetworkPolicy Ingress | 확인 | `net-test-1` 허용, `net-test-2` 차단을 Hubble flow의 forwarded/dropped 결과로 확인 |
 
 이번 실습은 VMware Fusion VM 생성부터 Kubespray Inventory, Ansible 실행 환경, etcd 구성, 디스크 확장, API Server 장애 분석까지 이어지는 구축 과정을 다뤘다.
 
 Kubernetes 설치는 하나의 명령으로 끝나는 작업이 아니다. 가상화 계층의 자원, 게스트 OS의 네트워크와 스토리지, Ansible의 원격 실행, etcd quorum, kubelet의 Static Pod 관리, CNI 초기화가 서로 연결돼 있다. 각 계층의 상태를 독립적으로 확인하고 실제 로그와 실행 결과를 근거로 다음 단계로 넘어가는 방식이 중요하다.
+
+
+## 16. 대표 실습 화면
+
+원본 Notion 이미지 101개를 검토해 계정·장치 식별정보가 포함된 화면과 오래된 설정 캡처를 제외했다. 안전성 검토를 통과한 이미지 83개는 저장소의 `assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/`에 보존했다. 아래에는 설치·자동화·클러스터 검증 흐름을 보여주는 대표 화면을 배치했다.
+
+### 16.1 VMware Fusion 및 Ubuntu 설치
+
+![Kubernetes 3노드 실습 아키텍처](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-001.png)
+
+![VMware Fusion 설치 화면](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-009.png)
+
+![가상 머신 CPU 및 메모리 설정](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-013.png)
+
+![Ubuntu Server 설치 단계](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-019.png)
+
+![Ubuntu 디스크 파티션 구성](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-024.png)
+
+### 16.2 SSH 및 Kubespray 자동화
+
+![SSH 기반 노드 연결 확인](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-043.png)
+
+![Ansible ping으로 3개 노드 연결 확인](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-045.png)
+
+![Kubespray 버전 및 Kubernetes 네트워크 설정 확인](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-060.png)
+
+![Cilium 및 Hubble 기능 활성화 설정](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-054.png)
+
+### 16.3 디스크 복구 및 Kubernetes 상태 검증
+
+![Ubuntu 서버 디스크 확장 및 부팅 정상화 절차](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-074.png)
+
+![3개 Kubernetes 노드 Ready 상태](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-078.png)
+
+![Kubernetes 시스템 Pod 상태](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-086.png)
+
+![Cilium 및 Hubble 구성요소 정상 상태](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-091.png)
+
+### 16.4 Cilium 네트워크 및 정책 검증
+
+![Hubble에서 관찰한 NetworkPolicy 트래픽 흐름](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-093.png)
+
+![테스트 Pod 두 개의 Running 상태](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-096.png)
+
+![net-test-1에서 net-test-2로 Pod 간 ping 성공](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-097.png)
+
+![net-test-2에서 net-test-1로 Pod 간 ping 성공](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-098.png)
+
+![Cluster DNS를 통한 Service 이름 해석](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-100.png)
+
+![NetworkPolicy 리소스 적용 결과](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-101.png)
 
 ## 참고 자료
 
