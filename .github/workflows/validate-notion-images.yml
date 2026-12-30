@@ -1,4 +1,4 @@
-name: Validate master blog post images
+name: Validate blog post images and Jekyll build
 
 on:
   pull_request:
@@ -23,18 +23,37 @@ permissions:
   contents: read
 
 jobs:
-  source:
+  build-and-validate:
     runs-on: ubuntu-latest
     steps:
+      # For pull_request events, checkout the PR merge ref (not master alone).
       - uses: actions/checkout@v4
         with:
-          ref: master
           fetch-depth: 0
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Build Jekyll site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Check generated HTML
+        run: |
+          bundle exec htmlproofer _site \
+            --disable-external \
+            --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
       - run: python -m pip install requests
-      - name: Validate changed post images (no pinned post list)
+
+      - name: Validate changed post image paths
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PUSH_BEFORE_SHA: ${{ github.event.before }}

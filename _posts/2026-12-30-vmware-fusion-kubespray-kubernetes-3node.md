@@ -874,7 +874,8 @@ API Server의 /livez가 200을 반환하더라도 Node Ready, CNI, CoreDNS, Pod 
 | CNI 설치 | 확인 | Cilium Agent 실행 및 데이터 플레인 테스트 진행 |
 | 전체 3노드 Ready | 완료 | 2026-12-30 `kubectl get nodes -o wide`에서 controlplane, worker1, worker2 모두 Ready 확인 |
 | Pod·Service·DNS 통신 | 확인 | 노드 간 Pod 통신, ClusterIP HTTP 응답, Service DNS 조회 테스트 |
-| Cilium 및 Hubble | 확인 | Cilium Agent·Envoy 3/3, Operator 2/2, Hubble Relay·UI 1/1, `cilium status --wait` 정상(ClusterMesh disabled) |\n| NetworkPolicy Ingress | 확인 | `net-test-1` 허용, `net-test-2` 차단을 Hubble flow의 forwarded/dropped 결과로 확인 |
+| Cilium 및 Hubble | 확인 | Cilium Agent·Envoy 3/3, Operator 2/2, Hubble Relay·UI 1/1, `cilium status --wait` 정상(ClusterMesh disabled) |
+| NetworkPolicy Ingress | 확인 | `net-test-1` 허용, `net-test-2` 차단을 Hubble flow의 forwarded/dropped 결과로 확인 |
 
 이번 실습은 VMware Fusion VM 생성부터 Kubespray Inventory, Ansible 실행 환경, etcd 구성, 디스크 확장, API Server 장애 분석까지 이어지는 구축 과정을 다뤘다.
 
