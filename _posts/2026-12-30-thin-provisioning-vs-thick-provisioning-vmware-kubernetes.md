@@ -466,11 +466,11 @@ df -h /
 du -sh ~/Virtual\ Machines.localized/K8s-Lab/VMs/*
 ```
 
-![macOS 호스트의 디스크 사용량 확인](/assets/images/posts/thin-provisioning-vs-thick-provisioning-vmware-kubernetes/macos-disk-usage.png)
+> 공개 게시본에서는 macOS 계정명과 홈 디렉터리 경로가 노출된 원본 화면을 제외했다. 호스트 디스크 여유 공간은 `df -h /`로, VM별 실제 점유량은 `du -sh ~/Virtual\\ Machines.localized/K8s-Lab/VMs/*`로 직접 확인할 수 있다.
 
 VMware Fusion의 VM 디렉터리 아래에는 VMDK 외에도 설정 파일, 스냅샷, 메모리 상태 파일 등이 있을 수 있다. 따라서 개별 VMDK 크기만으로 VM 전체 점유량을 판단하지 않는다.
 
-![VM별 디렉터리 점유량 확인](/assets/images/posts/thin-provisioning-vs-thick-provisioning-vmware-kubernetes/vm-directory-usage.png)
+> 사용자 홈 디렉터리 경로가 표시된 VM별 점유량 캡처는 공개 저장소에 포함하지 않았다.
 
 ### 8.2 Ubuntu Guest
 
