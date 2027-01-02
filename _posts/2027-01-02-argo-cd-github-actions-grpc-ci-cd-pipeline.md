@@ -30,8 +30,8 @@ notion_source: "https://app.notion.com/p/449aa16a5aa481838651f5a3b191d5ef"
 | gRPC 의존성 | `google.golang.org/grpc` v1.86.0 |
 | Namespace | grpc-lab |
 | gRPC 포트 | TCP 50051 |
-| gRPC 서버 이미지(로컬) | [docker.io/library/grpc-k8s-benchmark:v0.1.0](http://docker.io/library/grpc-k8s-benchmark:v0.1.0) |
-| Health Check 클라이언트 이미지(로컬) | [docker.io/library/grpc-healthcheck:v0.1.0](http://docker.io/library/grpc-healthcheck:v0.1.0) |
+| gRPC 서버 이미지(로컬) | `docker.io/library/grpc-k8s-benchmark:v0.1.0` |
+| Health Check 클라이언트 이미지(로컬) | `docker.io/library/grpc-healthcheck:v0.1.0` |
 
 BuildKit은 controlplane에서 containerd의 `k8s.io` namespace를 사용하는 worker로 실행하도록 구성했다. 이 구성은 현재 controlplane에서 수동 이미지 빌드에 사용한 것이다. GitHub-hosted Actions Runner를 사용하는 CI에서는 GitHub Actions의 Buildx/BuildKit action이 빌드를 수행하므로 controlplane의 BuildKit Socket을 외부에 노출할 필요가 없다.
 
@@ -547,7 +547,7 @@ git init 이후 기본 브랜치를 main으로 변경했고, origin의 Fetch/Pus
 - 로컬 컴파일 바이너리: /grpc-server, /grpc-healthcheck
 - Go 테스트/커버리지 결과: *.test, *.out, coverage.*
 - 환경변수 파일: .env, .env.* (단 .env.example은 예외)
-- IDE/OS 파일: .vscode/, .idea/, .DS\_Store
+- IDE/OS 파일: .vscode/, .idea/, `.DS_Store`
 - 임시 산출물: /dist/, /tmp/
 
 다음 명령의 결과로 grpc-server가 Git 제외 대상임을 확인했다.
