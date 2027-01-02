@@ -42,7 +42,7 @@ kubectl get svc -A
 cilium status --verbose
 ```
 
-![Notion 이미지 1]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/01-abe04732.png' | relative_url }})
+![Notion 이미지 1](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/01-abe04732.png)
 
 ## 2. gRPC란 무엇인가?
 
@@ -52,7 +52,7 @@ gRPC는 클라이언트가 원격 서버의 메서드를 로컬 함수를 호출
 
 네트워크 요청으로 보내기 위해 Protobuf를 직렬화(Serialization) 및 역직렬화(Deserialization)하는 작업은 JSON 형태의 직렬화/역직렬화 보다 빠르다. 또한 gRPC의 네트워크 속도가 HTTP POST/GET 속도보다 빠르다. 특히 POST 요청 시 많은 차이를 보인다. 자세한 내용은 [Mobile gRPC Benchmarks ](https://github.com/david-cao/gRPCBenchmarks)문서를 참고한다.
 
-![Notion 이미지 2]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/02-7233da6c.png' | relative_url }})
+![Notion 이미지 2](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/02-7233da6c.png)
 
 예를 들어 다음과 같이 서비스 계약을 선언한다.
 
@@ -125,7 +125,7 @@ gRPC는 JSON을 HTTP로 전달하는 방식이 아니다. HTTP/2 스트림과 �
 
 ### gRPC와 Kubernetes Service의 로드밸런싱 차이
 
-![Notion 이미지 3]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/03-262589cc.png' | relative_url }})
+![Notion 이미지 3](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/03-262589cc.png)
 
 gRPC는 HTTP/2 연결과 Channel을 재사용하는 경우가 많다. 하나의 TCP 연결 안에 여러 RPC가 HTTP/2 Stream으로 전달될 수 있다.
 
@@ -247,7 +247,7 @@ wget https://github.com/fullstorydev/grpcurl/releases/download/v1.9.4/grpcurl_1.
 
 ```
 
-![Notion 이미지 4]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/04-d688f998.png' | relative_url }})
+![Notion 이미지 4](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/04-d688f998.png)
 
 
 
@@ -255,7 +255,7 @@ wget https://github.com/fullstorydev/grpcurl/releases/download/v1.9.4/grpcurl_1.
 tar -xzf grpcurl_1.9.4_linux_x86_64.tar.gz
 ```
 
-![Notion 이미지 5]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/05-96319460.png' | relative_url }})
+![Notion 이미지 5](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/05-96319460.png)
 
 
 
@@ -290,7 +290,7 @@ source ~/.profile
 go version
 ```
 
-![Notion 이미지 6]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/06-d8fe92fc.png' | relative_url }})
+![Notion 이미지 6](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/06-d8fe92fc.png)
 
 
 
@@ -317,7 +317,7 @@ sudo apt-get install -y protobuf-compiler
 protoc --version
 ```
 
-![Notion 이미지 7]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/07-d1451c02.png' | relative_url }})
+![Notion 이미지 7](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/07-d1451c02.png)
 
 
 
@@ -329,7 +329,7 @@ sudo systemctl status containerd --no-pager
 
 
 
-![Notion 이미지 8]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/08-ba991997.png' | relative_url }})
+![Notion 이미지 8](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/08-ba991997.png)
 
 
 
@@ -343,7 +343,7 @@ wget https://github.com/moby/buildkit/releases/download/v0.20.2/buildkit-v0.20.2
 sudo tar -xzf buildkit-v0.20.2.linux-amd64.tar.gz -C /usr/local
 ```
 
-![Notion 이미지 9]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/09-9f1d2a94.png' | relative_url }})
+![Notion 이미지 9](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/09-9f1d2a94.png)
 
 
 
@@ -353,7 +353,7 @@ buildkitd —version
 
 
 
-![Notion 이미지 10]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/10-1d1a915f.png' | relative_url }})
+![Notion 이미지 10](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/10-1d1a915f.png)
 
 
 
@@ -397,7 +397,7 @@ sudo systemctl status buildkit --no-pager
 sudo buildctl debug workers
 ```
 
-![Notion 이미지 11]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/11-cda9d6b8.png' | relative_url }})
+![Notion 이미지 11](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/11-cda9d6b8.png)
 
 
 
@@ -408,7 +408,7 @@ kubectl apply --dry-run=client -f grpc.yaml
 kubectl diff -f grpc.yaml
 ```
 
-![Notion 이미지 12]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/12-0e34961c.png' | relative_url }})
+![Notion 이미지 12](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/12-0e34961c.png)
 
 ### 4.2 gRPC Health Checking 서버 코드 작성
 
@@ -502,7 +502,7 @@ go mod tidy
 go build -o grpc-server ./cmd/server
 ```
 
-![Notion 이미지 13]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/13-ea5b9816.png' | relative_url }})
+![Notion 이미지 13](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/13-ea5b9816.png)
 
 
 
@@ -557,7 +557,7 @@ sudo nerdctl \
   -f Containerfile .
 ```
 
-![Notion 이미지 14]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/14-2839e38b.png' | relative_url }})
+![Notion 이미지 14](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/14-2839e38b.png)
 
 
 
@@ -591,13 +591,13 @@ sudo nerdctl --namespace k8s.io save \
 
 
 
-![Notion 이미지 15]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/15-ff8f1d86.png' | relative_url }})
+![Notion 이미지 15](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/15-ff8f1d86.png)
 
 
 
 **4.3.4 worker1,2 노드로 전송**
 
-![Notion 이미지 16]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/16-4c6965a8.png' | relative_url }})
+![Notion 이미지 16](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/16-4c6965a8.png)
 
 
 
@@ -614,13 +614,13 @@ sudo nerdctl --namespace k8s.io load \
 sudo nerdctl --namespace k8s.io images | grep grpc-k8s-benchmark
 ```
 
-![Notion 이미지 17]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/17-4e3dc7cd.png' | relative_url }})
+![Notion 이미지 17](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/17-4e3dc7cd.png)
 
 
 
 worker2
 
-![Notion 이미지 18]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/18-6489d84e.png' | relative_url }})
+![Notion 이미지 18](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/18-6489d84e.png)
 
 
 
@@ -634,13 +634,13 @@ worker2
 
 
 
-![Notion 이미지 19]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/19-14aa41a6.png' | relative_url }})
+![Notion 이미지 19](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/19-14aa41a6.png)
 
 yaml 파일 적용
 
-![Notion 이미지 20]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/20-46a8416d.png' | relative_url }})
+![Notion 이미지 20](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/20-46a8416d.png)
 
-![Notion 이미지 21]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/21-01d2762c.png' | relative_url }})
+![Notion 이미지 21](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/21-01d2762c.png)
 
 ### 4.4 grpc healthcheck Test
 
@@ -851,13 +851,13 @@ sudo nerdctl --namespace k8s.io build \
   -f Containerfile.client .
 ```
 
-![Notion 이미지 22]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/22-6874e585.png' | relative_url }})
+![Notion 이미지 22](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/22-6874e585.png)
 
 
 
 클라이언트 이미지 생성 확인
 
-![Notion 이미지 23]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/23-fe060068.png' | relative_url }})
+![Notion 이미지 23](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/23-fe060068.png)
 
 
 
@@ -881,7 +881,7 @@ kim@controlplane:~/test-grpc$ grep -n -A 5 'grpc.NewClient' cmd/healthcheck/main
 
 이미지르 tar 파일로 아카이빙
 
-![Notion 이미지 24]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/24-9fd209c4.png' | relative_url }})
+![Notion 이미지 24](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/24-9fd209c4.png)
 
 worker1,2로 tar 파일 전송
 
@@ -895,19 +895,19 @@ worker1,2로 tar 파일 전송
 
 ```
 
-![Notion 이미지 25]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/25-1c8b348f.png' | relative_url }})
+![Notion 이미지 25](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/25-1c8b348f.png)
 
 ** **
 
 worker1에서 확인
 
-![Notion 이미지 26]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/26-0ff32708.png' | relative_url }})
+![Notion 이미지 26](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/26-0ff32708.png)
 
 
 
 worker2에서 확인
 
-![Notion 이미지 27]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/27-5a8b998d.png' | relative_url }})
+![Notion 이미지 27](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/27-5a8b998d.png)
 
 
 
@@ -918,9 +918,9 @@ sudo nerdctl --namespace k8s.io load \
   -i /tmp/grpc-healthcheck-v0.1.0.tar
 ```
 
-![Notion 이미지 28]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/28-0f01aab7.png' | relative_url }})
+![Notion 이미지 28](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/28-0f01aab7.png)
 
-![Notion 이미지 29]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/29-918c80da.png' | relative_url }})
+![Notion 이미지 29](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/29-918c80da.png)
 
 
 
@@ -928,9 +928,9 @@ sudo nerdctl --namespace k8s.io load \
 
 각 노드에서 이미지 확인
 
-![Notion 이미지 30]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/30-356430bd.png' | relative_url }})
+![Notion 이미지 30](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/30-356430bd.png)
 
-![Notion 이미지 31]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/31-c35ac8d0.png' | relative_url }})
+![Notion 이미지 31](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/31-c35ac8d0.png)
 
 
 
@@ -954,7 +954,7 @@ kubectl run grpc-client \
 kubectl get pods -n grpc-lab -o wide
 ```
 
-![Notion 이미지 32]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/32-ccc47c17.png' | relative_url }})
+![Notion 이미지 32](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/32-ccc47c17.png)
 
 
 
@@ -962,7 +962,7 @@ kubectl get pods -n grpc-lab -o wide
 k logs -n grpc-lab grpc-client
 ```
 
-![Notion 이미지 33]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/33-c049f1f9.png' | relative_url }})
+![Notion 이미지 33](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/33-c049f1f9.png)
 
 healthcheck에 모두 성공한것을 확인
 
@@ -970,13 +970,13 @@ healthcheck에 모두 성공한것을 확인
 
 현재 worker1의 grpc-cllient에서 worker2에 있는 grpc-server에 service를 통해 통신이 되는 구조이다.
 
-![Notion 이미지 34]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/34-61c30636.png' | relative_url }})
+![Notion 이미지 34](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/34-61c30636.png)
 
 
 
 ### Hubble ui에서 확인
 
-![Notion 이미지 35]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/35-68d429cc.png' | relative_url }})
+![Notion 이미지 35](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/35-68d429cc.png)
 
 
 
@@ -986,10 +986,10 @@ Flow details에서 상세 내용을 확인한다.
 
 
 
-![Notion 이미지 36]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/36-fbf8fe8d.png' | relative_url }})
+![Notion 이미지 36](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/36-fbf8fe8d.png)
 
 
-![Notion 이미지 37]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/37-fc8fcf53.png' | relative_url }})
+![Notion 이미지 37](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/37-fc8fcf53.png)
 
 
 
@@ -1037,13 +1037,13 @@ spec:
 k apply -f MyNetworkPolicy.yaml
 ```
 
-![Notion 이미지 38]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/38-3130e98e.png' | relative_url }})
+![Notion 이미지 38](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/38-3130e98e.png)
 
 ```py
 kubectl get networkpolicy -n grpc-lab
 ```
 
-![Notion 이미지 39]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/39-962070bf.png' | relative_url }})
+![Notion 이미지 39](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/39-962070bf.png)
 
 
 
@@ -1053,13 +1053,13 @@ kubectl get networkpolicy -n grpc-lab
 kubectl describe networkpolicy allow-grpc-client -n grpc-lab
 ```
 
-![Notion 이미지 40]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/40-b6b8dc58.png' | relative_url }})
+![Notion 이미지 40](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/40-b6b8dc58.png)
 
 ```bash
 kubectl get pods -n grpc-lab --show-labels
 ```
 
-![Notion 이미지 41]({{ '/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/41-ca7ba9e2.png' | relative_url }})
+![Notion 이미지 41](/assets/images/posts/2027-01-02-kubernetes-1-36-cilium-grpc-traffic-flow/41-ca7ba9e2.png)
 
 
 이 정책은 Kubernetes 표준 NetworkPolicy 리소스다. Cilium이 실제 CNI로 동작하는 환경에서는 Cilium Agent가 해당 정책을 데이터 플레인에 반영한다. 
